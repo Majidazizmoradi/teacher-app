@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#173b63">
+<title>آزمون‌یار | نسخه ۰.۵</title>
+<style>
+:root{
+  --navy:#173b63;--blue:#2674b8;--bg:#f3f6fa;--ink:#1e293b;--muted:#64748b;
+  --line:#dce4ee;--green:#16834b;--red:#b42318;--orange:#c2410c;--purple:#6d28d9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+header{background:var(--navy);color:#fff;padding:16px max(12px,calc((100% - 960px)/2))}
+header h1{margin:0;font-size:21px}
+header p{margin:2px 0 0;color:#c8daf0;font-size:12px}
+main{max-width:960px;margin:14px auto;padding:0 12px 50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #102a430a}
+h2{font-size:18px;margin:0 0 10px;color:var(--navy)}
+h3{font-size:15px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.stat{background:#edf5fc;border-radius:11px;padding:11px}.stat b{font-size:22px;color:var(--blue);display:block}
+label{display:block;font-size:12px;font-weight:bold;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+button{border:0;border-radius:8px;padding:10px 13px;font:inherit;font-weight:bold;cursor:pointer;background:var(--blue);color:#fff;margin:3px 2px}
+button.secondary{background:#e8eef5;color:var(--navy)}
+button.danger{background:#fff0ef;color:var(--red)}
+button.green{background:var(--green)}
+button.orange{background:#fff4e6;color:var(--orange)}
+button.purple{background:#f3e8ff;color:var(--purple)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{flex:1;min-width:90px;font-size:13px;padding:9px 6px}
+.tabs button.active{background:var(--navy)}
+.item{border:1px solid var(--line);padding:11px;border-radius:10px;margin:8px 0;background:#fafbfd}
+.option{display:flex;gap:7px;align-items:center;padding:7px;border:1px solid var(--line);border-radius:8px;margin:5px 0}
+.option input{width:auto}
+.notice{padding:10px;border-radius:8px;background:#eef6ff;color:#174b78;font-size:12px;margin:8px 0}
+.warn{background:#fff7e6;color:#855b10}
+.success{background:#eaf7ef;color:#17643b}
+.info{background:#f0f4ff;color:#3730a3}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#e8eef5;color:var(--navy)}
+.badge.mcq{background:#dbeafe;color:#1e40af}
+.badge.tf{background:#d1fae5;color:#065f46}
+.badge.essay{background:#fef3c7;color:#92400e}
+.badge.short{background:#e0e7ff;color:#3730a3}
+.badge.blank{background:#fce7f3;color:#9d174d}
+.badge.match{background:#f3e8ff;color:#6b21a8}
+.type-selector{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.type-selector button{flex:1;min-width:100px;background:#f1f5f9;color:var(--ink);border:2px solid transparent}
+.type-selector button.active{border-color:var(--blue);background:#e0f2fe;color:var(--navy)}
+.q-form{background:#f8fafc;border:1px dashed var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.draft-actions{display:flex;gap:4px;flex-wrap:wrap}
+.draft-actions button{padding:6px 10px;font-size:12px}
+.check-row{display:flex;align-items:center;gap:6px;margin:6px 0}
+.check-row input{width:auto}
+.blank-line{border-bottom:1px dashed #94a3b8;display:inline-block;min-width:80px;margin:0 4px}
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match-item{padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:4px 0;background:#fff}
+.score-input{width:70px!important;display:inline-block}
+.pending{color:var(--orange);font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:16px}
+/* Print-specific styles are injected in preview window */
+@media(max-width:520px){
+  header h1{font-size:18px}
+  .card{padding:12px}
+  button{font-size:12px;padding:9px 11px}
+  .tabs button{min-width:70px;font-size:12px}
+}
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{position:absolute;left:0;top:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>آزمون‌یار | ExamYar</h1>
+  <p>سامانه مدیریت و برگزاری آزمون — نسخه ۰.۵ (بانک سؤال حرفه‌ای + آزمون هوشمند)</p>
+</header>
+<main>
+<div class="notice warn">نسخه ۰.۵ آفلاین است. داده‌های نسخه‌های قبلی به‌طور خودکار مهاجرت می‌شوند. بانک سؤال حرفه‌ای با جستجو، فیلتر، ویرایش و حذف گروهی فعال است. برای آزمون آنلاین بین چند دستگاه، نسخه ۰.۶ لازم است.</div>
+
+<div class="grid">
+  <div class="stat"><b id="examCount">۰</b><span>آزمون</span></div>
+  <div class="stat"><b id="questionCount">۰</b><span>سؤال در آزمون‌ها</span></div>
+  <div class="stat"><b id="bankCount">۰</b><span>سؤال در بانک</span></div>
+  <div class="stat"><b id="resultCount">۰</b><span>نتیجه ثبت‌شده</span></div>
+</div>
+
+<div class="tabs">
+  <button class="active" data-tab="dashboard">داشبورد</button>
+  <button data-tab="builder">ساخت آزمون</button>
+  <button data-tab="student">شرکت در آزمون</button>
+  <button data-tab="results">نتایج</button>
+  <button data-tab="bank">بانک سؤالات</button>
+  <button data-tab="smart">آزمون هوشمند</button>
+  <button data-tab="versions">نسخه A/B/C</button>
+  <button data-tab="print">طراحی برگه</button>
+  <button data-tab="settings">تنظیمات</button>
+</div>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="panel card">
+  <h2>پنل دبیر</h2>
+  <p class="muted">آزمون‌ها و بانک سؤال روی همین دستگاه ذخیره می‌شوند. قبل از حذف یا بازیابی، از اطلاعات پشتیبان بگیرید.</p>
+  <div class="row">
+    <button onclick="showTab('builder')">＋ ساخت آزمون جدید</button>
+    <button class="secondary" onclick="showTab('student')">ورود دانش‌آموز</button>
+    <button class="secondary" onclick="showTab('print')">طراحی برگه امتحانی</button>
+  </div>
+  <h3 style="margin-top:14px">آزمون‌های من</h3>
+  <div id="examList"></div>
+</section>
+
+<!-- BUILDER -->
+<section id="builder" class="panel card hidden">
+  <h2>ساخت / ویرایش آزمون</h2>
+  <div id="editExamBanner" class="notice info hidden">در حال ویرایش آزمون موجود. پس از ذخیره، نسخه قبلی به‌روزرسانی می‌شود.</div>
+  <label>عنوان آزمون</label>
+  <input id="examTitle" placeholder="مثلاً آزمون مطالعات اجتماعی درس ۱ تا ۸">
+  <div class="grid">
+    <div><label>درس</label><input id="examSubject" placeholder="مطالعات اجتماعی"></div>
+    <div><label>پایه / کلاس</label><input id="examClass" placeholder="نهم"></div>
+    <div><label>مدت (دقیقه)</label><input id="examMinutes" type="number" min="0" value="20"></div>
+  </div>
+  <label>توضیحات (اختیاری)</label>
+  <textarea id="examDesc" placeholder="محدوده امتحان یا راهنمای دانش‌آموزان"></textarea>
+
+  <div class="row" style="margin-top:10px">
+    <label class="check-row"><input type="checkbox" id="shuffleQ" checked> تصادفی‌سازی ترتیب سؤال‌ها</label>
+    <label class="check-row"><input type="checkbox" id="shuffleO" checked> تصادفی‌سازی ترتیب گزینه‌ها</label>
+  </div>
+
+  <hr>
+  <h3>افزودن سؤال</h3>
+  <div class="type-selector" id="typeSelector">
+    <button type="button" data-type="mcq" class="active">چهارگزینه‌ای</button>
+    <button type="button" data-type="tf">صحیح / غلط</button>
+    <button type="button" data-type="essay">تشریحی</button>
+    <button type="button" data-type="short">کوتاه‌پاسخ</button>
+    <button type="button" data-type="blank">جای خالی</button>
+    <button type="button" data-type="match">وصل‌کردنی</button>
+  </div>
+
+  <div class="q-form" id="qForm">
+    <label>متن سؤال</label>
+    <textarea id="qText" placeholder="متن سؤال را وارد کنید"></textarea>
+
+    <!-- MCQ -->
+    <div id="formMcq">
+      <div class="grid" id="optionInputs"></div>
+      <label>گزینه صحیح</label>
+      <select id="correct"><option value="0">گزینه ۱</option><option value="1">گزینه ۲</option><option value="2">گزینه ۳</option><option value="3">گزینه ۴</option></select>
+    </div>
+
+    <!-- True/False -->
+    <div id="formTf" class="hidden">
+      <label>پاسخ صحیح</label>
+      <select id="tfCorrect"><option value="true">صحیح</option><option value="false">غلط</option></select>
+    </div>
+
+    <!-- Essay -->
+    <div id="formEssay" class="hidden">
+      <label>تعداد خطوط پیشنهادی برای پاسخ</label>
+      <input id="essayLines" type="number" min="2" max="20" value="5">
+      <p class="muted">تصحیح این نوع سؤال دستی است.</p>
+    </div>
+
+    <!-- Short -->
+    <div id="formShort" class="hidden">
+      <label>پاسخ مورد انتظار (برای تصحیح خودکار — اختیاری)</label>
+      <input id="shortExpected" placeholder="اگر خالی بگذارید، تصحیح دستی خواهد بود">
+      <label class="check-row"><input type="checkbox" id="shortAuto" checked> تصحیح خودکار در صورت وجود پاسخ مورد انتظار</label>
+    </div>
+
+    <!-- Blank -->
+    <div id="formBlank" class="hidden">
+      <p class="muted">در متن سؤال از علامت ___ (سه خط زیر) برای جای خالی استفاده کنید. سپس پاسخ هر جای خالی را وارد کنید.</p>
+      <label>پاسخ‌های جای خالی (هر خط یک پاسخ، به ترتیب)</label>
+      <textarea id="blankAnswers" placeholder="پاسخ اول&#10;پاسخ دوم"></textarea>
+      <label class="check-row"><input type="checkbox" id="blankCase" > حساس به حروف بزرگ/کوچک (انگلیسی)</label>
+    </div>
+
+    <!-- Match -->
+    <div id="formMatch" class="hidden">
+      <p class="muted">ستون راست و چپ را وارد کنید (هر خط یک مورد). سپس ارتباط صحیح را مشخص کنید.</p>
+      <div class="match-cols">
+        <div>
+          <label>ستون الف (چپ)</label>
+          <textarea id="matchLeft" placeholder="مورد ۱&#10;مورد ۲&#10;مورد ۳"></textarea>
+        </div>
+        <div>
+          <label>ستون ب (راست)</label>
+          <textarea id="matchRight" placeholder="پاسخ ۱&#10;پاسخ ۲&#10;پاسخ ۳"></textarea>
+        </div>
+      </div>
+      <label>ارتباط صحیح (شماره ستون الف → شماره ستون ب، مثلاً: ۱-۲, ۲-۱, ۳-۳)</label>
+      <input id="matchPairs" placeholder="۱-۲, ۲-۱, ۳-۳">
+    </div>
+
+    <div class="grid" style="margin-top:8px">
+      <div><label>بارم سؤال</label><input id="qScore" type="number" min="0.25" step="0.25" value="1"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="btnAddQ" onclick="addOrUpdateQuestion()">افزودن سؤال به آزمون</button>
+      <button id="btnCancelEdit" class="secondary hidden" onclick="cancelEditQuestion()">انصراف از ویرایش</button>
+    </div>
+  </div>
+
+  <div id="draftQuestions"></div>
+  <hr>
+  <div class="between">
+    <div>
+      <b>مجموع بارم: <span id="totalScore">۰</span></b>
+      <div class="muted" id="draftCount">۰ سؤال</div>
+    </div>
+    <div class="row">
+      <button class="secondary" onclick="clearDraft()" id="btnClearDraft">پاک کردن پیش‌نویس</button>
+      <button class="green" onclick="saveExam()">ذخیره آزمون</button>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT -->
+<section id="student" class="panel card hidden">
+  <h2>محیط دانش‌آموز</h2>
+  <div id="studentStart">
+    <label>انتخاب آزمون</label>
+    <select id="studentExam"></select>
+    <label>نام و نام خانوادگی</label>
+    <input id="studentName" placeholder="نام دانش‌آموز">
+    <label>کلاس</label>
+    <input id="studentClass" placeholder="مثلاً نهم">
+    <button class="green" onclick="startExam()">شروع آزمون</button>
+  </div>
+  <div id="takingExam" class="hidden">
+    <div class="between">
+      <b id="examHeading"></b>
+      <b id="timer">بدون محدودیت زمانی</b>
+    </div>
+    <div class="muted" id="questionPosition"></div>
+    <h3 id="studentQuestion"></h3>
+    <div id="studentOptions"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="secondary" onclick="prevQuestion()">قبلی</button>
+      <button onclick="nextQuestion()">بعدی</button>
+      <button class="green" onclick="submitExam()">تحویل آزمون</button>
+    </div>
+  </div>
+  <div id="studentDone" class="hidden"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="panel card hidden">
+  <h2>نتایج آزمون‌ها</h2>
+  <div id="resultsList"></div>
+  <div class="row" style="margin-top:10px">
+    <button onclick="exportResults()">خروجی نتایج (JSON)</button>
+    <button class="secondary" onclick="exportAll()">پشتیبان کامل</button>
+    <button class="secondary" onclick="restoreBackup()">بازیابی پشتیبان</button>
+    <button class="secondary" onclick="sortResults('score')">مرتب‌سازی نمره</button>
+    <button class="secondary" onclick="sortResults('name')">مرتب‌سازی نام</button>
+  </div>
+  <input id="backupFile" type="file" accept=".json,application/json" class="hidden">
+</section>
+
+<!-- BANK -->
+<section id="bank" class="panel card hidden">
+  <h2>بانک سؤالات حرفه‌ای</h2>
+  <p class="muted">جستجو، فیلتر، ویرایش، انتخاب چندتایی و حذف گروهی. سؤالات انتخاب‌شده را می‌توانید به آزمون در حال ساخت اضافه کنید.</p>
+
+  <!-- Search & Filter -->
+  <div class="grid" style="margin-bottom:10px">
+    <div style="grid-column:1/-1">
+      <label>جستجو در متن سؤال</label>
+      <input id="bankSearch" placeholder="کلمه یا بخشی از متن سؤال..." oninput="renderBank()">
+    </div>
+    <div>
+      <label>نوع سؤال</label>
+      <select id="bankFilterType" onchange="renderBank()">
+        <option value="">همه انواع</option>
+        <option value="mcq">چهارگزینه‌ای</option>
+        <option value="tf">صحیح/غلط</option>
+        <option value="essay">تشریحی</option>
+        <option value="short">کوتاه‌پاسخ</option>
+        <option value="blank">جای خالی</option>
+        <option value="match">وصل‌کردنی</option>
+      </select>
+    </div>
+    <div>
+      <label>درس</label>
+      <select id="bankFilterSubject" onchange="renderBank()">
+        <option value="">همه درس‌ها</option>
+      </select>
+    </div>
+    <div>
+      <label>پایه</label>
+      <select id="bankFilterGrade" onchange="renderBank()">
+        <option value="">همه پایه‌ها</option>
+      </select>
+    </div>
+    <div>
+      <label>سطح دشواری</label>
+      <select id="bankFilterDiff" onchange="renderBank()">
+        <option value="">همه سطوح</option>
+        <option value="easy">آسان</option>
+        <option value="medium">متوسط</option>
+        <option value="hard">دشوار</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Bulk actions -->
+  <div class="row" style="margin-bottom:10px">
+    <label class="check-row"><input type="checkbox" id="bankSelectAll" onchange="toggleBankSelectAll()"> انتخاب همه نمایش‌داده‌شده</label>
+    <button class="secondary" onclick="addSelectedToDraft()">افزودن انتخاب‌شده‌ها به آزمون</button>
+    <button class="orange" onclick="editSelectedBank()">ویرایش انتخاب‌شده</button>
+    <button class="danger" onclick="deleteSelectedBank()">حذف انتخاب‌شده‌ها</button>
+    <button class="danger" onclick="deleteAllBank()">حذف همه بانک</button>
+  </div>
+  <div class="muted" id="bankSelCount" style="margin-bottom:8px">۰ مورد انتخاب شده</div>
+
+  <div id="bankList"></div>
+
+  <!-- Edit bank question modal-like panel -->
+  <div id="bankEditPanel" class="q-form hidden" style="margin-top:14px;border:2px solid var(--blue)">
+    <h3>ویرایش سؤال بانک</h3>
+    <input type="hidden" id="bankEditId">
+    <label>متن سؤال</label>
+    <textarea id="bankEditText"></textarea>
+    <div class="grid">
+      <div>
+        <label>نوع</label>
+        <select id="bankEditType" disabled>
+          <option value="mcq">چهارگزینه‌ای</option>
+          <option value="tf">صحیح/غلط</option>
+          <option value="essay">تشریحی</option>
+          <option value="short">کوتاه‌پاسخ</option>
+          <option value="blank">جای خالی</option>
+          <option value="match">وصل‌کردنی</option>
+        </select>
+      </div>
+      <div><label>بارم پیشنهادی</label><input id="bankEditScore" type="number" min="0.25" step="0.25" value="1"></div>
+      <div><label>درس</label><input id="bankEditSubject" placeholder="مثلاً مطالعات اجتماعی"></div>
+      <div><label>پایه</label><input id="bankEditGrade" placeholder="مثلاً نهم"></div>
+      <div><label>فصل / مبحث</label><input id="bankEditChapter" placeholder="فصل ۱"></div>
+      <div>
+        <label>سطح دشواری</label>
+        <select id="bankEditDiff">
+          <option value="">—</option>
+          <option value="easy">آسان</option>
+          <option value="medium">متوسط</option>
+          <option value="hard">دشوار</option>
+        </select>
+      </div>
+    </div>
+    <label>کلیدواژه (با ویرگول جدا کنید)</label>
+    <input id="bankEditKeywords" placeholder="جغرافیا، آب‌وهوا، زیست‌بوم">
+    <label>توضیحات دبیر (اختیاری)</label>
+    <textarea id="bankEditNotes" placeholder="یادداشت خصوصی"></textarea>
+    <div id="bankEditExtra"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="green" onclick="saveBankEdit()">ذخیره تغییرات</button>
+      <button class="secondary" onclick="cancelBankEdit()">انصراف</button>
+    </div>
+  </div>
+</section>
+
+<!-- SMART EXAM BUILDER (v0.5) -->
+<section id="smart" class="panel card hidden">
+  <h2>ساخت آزمون هوشمند</h2>
+  <p class="muted">بر اساس معیارهای انتخابی از بانک سؤال، آزمون بسازید. اگر تعداد کافی نباشد هشدار داده می‌شود.</p>
+  <div class="grid">
+    <div><label>عنوان آزمون</label><input id="smartTitle" placeholder="آزمون هوشمند ..."></div>
+    <div><label>درس</label><input id="smartSubject" placeholder="مطالعات اجتماعی"></div>
+    <div><label>پایه / کلاس</label><input id="smartClass" placeholder="نهم"></div>
+    <div><label>مدت (دقیقه)</label><input id="smartMinutes" type="number" min="0" value="30"></div>
+  </div>
+  <h3 style="margin-top:12px">تعداد سؤالات بر اساس سطح</h3>
+  <div class="grid">
+    <div><label>آسان</label><input id="smartEasy" type="number" min="0" value="5"></div>
+    <div><label>متوسط</label><input id="smartMedium" type="number" min="0" value="10"></div>
+    <div><label>دشوار</label><input id="smartHard" type="number" min="0" value="5"></div>
+    <div><label>بدون سطح (هرکدام)</label><input id="smartAny" type="number" min="0" value="0"></div>
+  </div>
+  <div class="grid" style="margin-top:8px">
+    <div>
+      <label>فقط نوع سؤال</label>
+      <select id="smartType">
+        <option value="">همه انواع</option>
+        <option value="mcq">چهارگزینه‌ای</option>
+        <option value="tf">صحیح/غلط</option>
+        <option value="essay">تشریحی</option>
+        <option value="short">کوتاه‌پاسخ</option>
+        <option value="blank">جای خالی</option>
+        <option value="match">وصل‌کردنی</option>
+      </select>
+    </div>
+    <div><label>فیلتر درس بانک</label><input id="smartFilterSubject" placeholder="خالی = همه"></div>
+    <div><label>فیلتر پایه بانک</label><input id="smartFilterGrade" placeholder="خالی = همه"></div>
+    <div><label>فیلتر فصل</label><input id="smartFilterChapter" placeholder="خالی = همه"></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="green" onclick="buildSmartExam()">ساخت آزمون از بانک</button>
+    <button class="secondary" onclick="previewSmartPool()">پیش‌نمایش تعداد موجود</button>
+  </div>
+  <div id="smartResult" class="notice hidden" style="margin-top:10px"></div>
+</section>
+
+<!-- VERSIONS A/B/C (v0.5) -->
+<section id="versions" class="panel card hidden">
+  <h2>نسخه‌های مختلف آزمون (A / B / C)</h2>
+  <p class="muted">از یک آزمون چند نسخه با ترتیب متفاوت سؤال و گزینه بسازید تا تقلب سخت‌تر شود.</p>
+  <label>انتخاب آزمون مبنا</label>
+  <select id="versionExamSelect"></select>
+  <div class="grid" style="margin-top:10px">
+    <div><label>تعداد نسخه‌ها</label>
+      <select id="versionCount">
+        <option value="2">۲ نسخه (A, B)</option>
+        <option value="3" selected>۳ نسخه (A, B, C)</option>
+        <option value="4">۴ نسخه (A, B, C, D)</option>
+      </select>
+    </div>
+    <div>
+      <label class="check-row" style="margin-top:22px"><input type="checkbox" id="versionShuffleQ" checked> تغییر ترتیب سؤال‌ها</label>
+      <label class="check-row"><input type="checkbox" id="versionShuffleO" checked> تغییر ترتیب گزینه‌ها</label>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="green" onclick="generateVersions()">تولید نسخه‌ها</button>
+  </div>
+  <div id="versionResult" style="margin-top:12px"></div>
+</section>
+
+<!-- PRINT / SHEET DESIGN -->
+<section id="print" class="panel card hidden">
+  <h2>طراحی برگه امتحانی</h2>
+  <p class="muted">برگه شبیه نمونه رسمی مدرسه (جدول ردیف / سؤال / بارم) تولید می‌شود. پس از پیش‌نمایش می‌توانید PDF بگیرید.</p>
+
+  <label>انتخاب آزمون</label>
+  <select id="printExamSelect" onchange="loadPrintExam()"></select>
+
+  <h3 style="margin-top:14px">سربرگ برگه</h3>
+  <div class="grid">
+    <div><label>نام مدرسه</label><input id="hdrSchool" value="دبیرستان پسرانه متوسطه اول شهید محبی آشتیانی"></div>
+    <div><label>نام دبیر</label><input id="hdrTeacher" value="مجید عزیزمرادی"></div>
+    <div><label>درس / عنوان امتحان</label><input id="hdrSubject" placeholder="مطالعات اجتماعی"></div>
+    <div><label>پایه</label><input id="hdrGrade" placeholder="نهم"></div>
+    <div><label>کلاس</label><input id="hdrClass" placeholder="نهم"></div>
+    <div><label>تاریخ امتحان</label><input id="hdrDate" placeholder="مثلاً ۱۴۰۵/۰۸/۱۰"></div>
+    <div><label>مدت (دقیقه)</label><input id="hdrMinutes" type="number"></div>
+    <div><label>بارم کل</label><input id="hdrTotal" readonly></div>
+  </div>
+  <div class="grid">
+    <div><label>نام دانش‌آموز (خالی = خط نقطه‌چین)</label><input id="hdrStudentName" placeholder="خالی بگذارید تا خط خالی چاپ شود"></div>
+    <div><label>نام خانوادگی (اختیاری)</label><input id="hdrStudentFamily" placeholder="خالی = خط نقطه‌چین"></div>
+  </div>
+
+  <h3 style="margin-top:14px">قالب و صفحه</h3>
+  <div class="grid">
+    <div>
+      <label>اندازه صفحه</label>
+      <select id="printPageSize">
+        <option value="A4" selected>A4 (۲۱۰×۲۹۷ میلی‌متر)</option>
+        <option value="A5">A5 (۱۴۸×۲۱۰ میلی‌متر)</option>
+        <option value="Letter">Letter (۸٫۵×۱۱ اینچ)</option>
+        <option value="Legal">Legal (۸٫۵×۱۴ اینچ)</option>
+      </select>
+    </div>
+    <div>
+      <label>قالب ظاهری</label>
+      <select id="printTemplate">
+        <option value="school" selected>رسمی مدرسه‌ای (جدول)</option>
+        <option value="formal">رسمی ساده</option>
+        <option value="simple">ساده</option>
+        <option value="minimal">مینیمال</option>
+        <option value="essay">تشریحی (فضای بیشتر)</option>
+      </select>
+    </div>
+    <div>
+      <label>حاشیه صفحه (میلی‌متر)</label>
+      <input id="printMargin" type="number" min="5" max="25" value="10">
+    </div>
+    <div>
+      <label>تعداد خطوط پاسخ (تشریحی)</label>
+      <input id="printEssayLines" type="number" min="1" max="15" value="4">
+    </div>
+  </div>
+
+  <h3 style="margin-top:14px">فونت و اندازه متن</h3>
+  <div class="grid">
+    <div>
+      <label>نوع فونت</label>
+      <select id="printFontFamily">
+        <option value="Tahoma, Arial, sans-serif" selected>Tahoma (پیش‌فرض)</option>
+        <option value="Arial, Helvetica, sans-serif">Arial</option>
+        <option value="'Segoe UI', Tahoma, sans-serif">Segoe UI</option>
+        <option value="'Times New Roman', Times, serif">Times New Roman</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="'Courier New', Courier, monospace">Courier New</option>
+        <option value="Vazirmatn, Tahoma, sans-serif">وزیر (اگر نصب باشد)</option>
+        <option value="IRANSans, Tahoma, sans-serif">ایران‌سنس (اگر نصب باشد)</option>
+        <option value="B Nazanin, Tahoma, sans-serif">بی‌نازنین (اگر نصب باشد)</option>
+        <option value="B Mitra, Tahoma, sans-serif">بی‌میترا (اگر نصب باشد)</option>
+      </select>
+    </div>
+    <div>
+      <label>اندازه فونت سربرگ (px)</label>
+      <input id="printFontHeader" type="number" min="9" max="20" value="12">
+    </div>
+    <div>
+      <label>اندازه فونت سؤالات (px)</label>
+      <input id="printFontQuestion" type="number" min="9" max="18" value="11">
+    </div>
+    <div>
+      <label>اندازه فونت گزینه‌ها (px)</label>
+      <input id="printFontOption" type="number" min="8" max="16" value="11">
+    </div>
+  </div>
+
+  <h3 style="margin-top:14px">سبک فضای پاسخ</h3>
+  <div class="grid">
+    <div>
+      <label>جای جواب سؤالات تشریحی / کوتاه‌پاسخ</label>
+      <select id="printAnswerStyle">
+        <option value="solid">خط تیره (پیوسته)</option>
+        <option value="dashed" selected>خط‌چین</option>
+        <option value="dotted">نقطه‌چین</option>
+        <option value="empty">خالی (بدون خط)</option>
+      </select>
+    </div>
+    <div>
+      <label>جای خالی داخل متن سؤال (___)</label>
+      <select id="printBlankStyle">
+        <option value="solid">خط تیره</option>
+        <option value="dashed">خط‌چین</option>
+        <option value="dotted" selected>نقطه‌چین</option>
+        <option value="underline">زیرخط ساده</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+    <label class="check-row"><input type="checkbox" id="printShowScore" checked> نمایش ستون بارم</label>
+    <label class="check-row"><input type="checkbox" id="printShowNumber" checked> نمایش ستون ردیف</label>
+    <label class="check-row"><input type="checkbox" id="printShowFooter" checked> نمایش نام دبیر در پایین برگه</label>
+    <label class="check-row"><input type="checkbox" id="printOptionInline" checked> گزینه‌ها در یک خط (فشرده)</label>
+  </div>
+
+  <div class="row" style="margin-top:14px">
+    <button class="green" onclick="previewSheet()">پیش‌نمایش و چاپ / PDF</button>
+    <button class="secondary" onclick="savePrintDefaults()">ذخیره به‌عنوان پیش‌فرض</button>
+  </div>
+  <div class="notice" style="margin-top:10px">
+    پس از باز شدن پیش‌نمایش، از منوی مرورگر <b>Print</b> یا <b>Ctrl+P</b> را بزنید.
+    در تنظیمات چاپ، اندازه صفحه را مطابق انتخاب خود (مثلاً A4) تنظیم کنید و «Save as PDF» را انتخاب نمایید.
+    فونت‌های فارسی خاص (وزیر، ایران‌سنس، بی‌نازنین و …) فقط در صورتی اعمال می‌شوند که روی دستگاه شما نصب باشند.
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="panel card hidden">
+  <h2>تنظیمات و پشتیبان‌گیری</h2>
+  <div class="notice">کلید ذخیره‌سازی: <code>examyar_v02_data</code> — سازگار با نسخه ۰.۳</div>
+  <div class="row">
+    <button onclick="exportAll()">دانلود پشتیبان کامل (JSON)</button>
+    <button class="secondary" onclick="restoreBackup()">بازیابی از فایل</button>
+    <button class="danger" onclick="resetAllData()">پاک کردن همه اطلاعات</button>
+  </div>
+  <hr>
+  <h3>اطلاعات نسخه</h3>
+  <p class="muted">نسخه فعلی: <b>۰.۵</b><br>
+  امکانات این نسخه: بانک سؤال حرفه‌ای (جستجو، فیلتر، ویرایش، انتخاب چندتایی، حذف گروهی/کامل، تکثیر، متادیتا)، ساخت آزمون هوشمند بر اساس سطح و نوع، تولید نسخه‌های A/B/C، به‌همراه تمام امکانات نسخه ۰.۴.</p>
+  <p class="muted">نسخه بعدی (۰.۶): آزمون آنلاین، سرور، ورود دانش‌آموز با کد، همگام‌سازی بین دستگاه‌ها.</p>
+</section>
+
+<footer>آزمون‌یار ۰.۵ — نسخه آفلاین محلی | توسعه تدریجی تا ۰.۷</footer>
+</main>
+
+<script>
+/* =========================================================
+   ExamYar v0.4 — Core
+   ========================================================= */
+const KEY = 'examyar_v02_data'; // سازگاری با نسخه‌های قبلی
+const APP_VERSION = '0.5';
+
+let db = null;
+let draft = [];
+let editingIndex = -1;       // index in draft being edited
+let editingExamId = null;    // if editing existing exam
+let currentQType = 'mcq';
+let current = null;          // active student session
+let index = 0;
+let answers = {};
+let timerId = null;
+let remaining = 0;
+
+/* ---------- Utilities ---------- */
+function fa(n){ return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function uid(prefix){ return prefix + Date.now() + Math.random().toString(16).slice(2,8); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* ---------- Storage & Migration ---------- */
+function load(){
+  try{
+    let raw = localStorage.getItem(KEY);
+    let x = raw ? JSON.parse(raw) : null;
+    if(!x || typeof x !== 'object') x = {};
+    x.exams = Array.isArray(x.exams) ? x.exams : [];
+    x.results = Array.isArray(x.results) ? x.results : [];
+    x.bank = Array.isArray(x.bank) ? x.bank : [];
+    x.settings = x.settings || {};
+    // Migration: ensure question types
+    x.exams.forEach(e => {
+      if(!Array.isArray(e.questions)) e.questions = [];
+      e.questions.forEach(q => { if(!q.type) q.type = 'mcq'; });
+      if(e.shuffleQuestions === undefined) e.shuffleQuestions = true;
+      if(e.shuffleOptions === undefined) e.shuffleOptions = true;
+    });
+    x.bank.forEach(q => { if(!q.type) q.type = 'mcq'; });
+    x.results.forEach(r => {
+      if(!r.manualScores) r.manualScores = {};
+      if(r.pendingManual === undefined) r.pendingManual = false;
+    });
+    x.version = APP_VERSION;
+    return x;
+  }catch(e){
+    console.error('Load error', e);
+    return { exams:[], results:[], bank:[], settings:{}, version:APP_VERSION };
+  }
+}
+
+function persist(){
+  db.version = APP_VERSION;
+  localStorage.setItem(KEY, JSON.stringify(db));
+  refresh();
+}
+
+/* ---------- Tab Navigation ---------- */
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+  const panel = document.getElementById(id);
+  if(panel) panel.classList.remove('hidden');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  if(id === 'student') fillStudentSelect();
+  if(id === 'results') renderResults();
+  if(id === 'bank'){ fillBankFilters(); renderBank(); }
+  if(id === 'print') fillPrintSelect();
+  if(id === 'versions') fillVersionSelect();
+  if(id === 'dashboard') refresh();
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+/* ---------- Question Type UI ---------- */
+document.querySelectorAll('#typeSelector button').forEach(btn => {
+  btn.onclick = () => {
+    currentQType = btn.dataset.type;
+    document.querySelectorAll('#typeSelector button').forEach(b => b.classList.toggle('active', b.dataset.type === currentQType));
+    ['formMcq','formTf','formEssay','formShort','formBlank','formMatch'].forEach(id => {
+      document.getElementById(id).classList.toggle('hidden', id !== 'form' + currentQType.charAt(0).toUpperCase() + currentQType.slice(1));
+    });
+    // fix mapping
+    const map = {mcq:'formMcq', tf:'formTf', essay:'formEssay', short:'formShort', blank:'formBlank', match:'formMatch'};
+    Object.keys(map).forEach(t => {
+      document.getElementById(map[t]).classList.toggle('hidden', t !== currentQType);
+    });
+  };
+});
+
+function initOptions(){
+  document.getElementById('optionInputs').innerHTML = [0,1,2,3].map(i =>
+    `<div><label>گزینه ${fa(i+1)}</label><input id="opt${i}" placeholder="متن گزینه"></div>`
+  ).join('');
+}
+
+/* ---------- Draft / Builder ---------- */
+function getQuestionFromForm(){
+  const text = document.getElementById('qText').value.trim();
+  const score = Number(document.getElementById('qScore').value);
+  if(!text || !(score > 0)){ alert('متن سؤال و بارم معتبر لازم است.'); return null; }
+
+  let q = { type: currentQType, text, score };
+
+  if(currentQType === 'mcq'){
+    const opts = [0,1,2,3].map(i => document.getElementById('opt'+i).value.trim());
+    if(opts.some(o => !o)){ alert('هر چهار گزینه را وارد کنید.'); return null; }
+    q.opts = opts;
+    q.correct = Number(document.getElementById('correct').value);
+  }
+  else if(currentQType === 'tf'){
+    q.correct = document.getElementById('tfCorrect').value === 'true';
+  }
+  else if(currentQType === 'essay'){
+    q.lines = Math.max(2, Number(document.getElementById('essayLines').value) || 5);
+  }
+  else if(currentQType === 'short'){
+    q.expected = document.getElementById('shortExpected').value.trim();
+    q.autoGrade = document.getElementById('shortAuto').checked && !!q.expected;
+  }
+  else if(currentQType === 'blank'){
+    // count blanks from text
+    const blanks = (text.match(/_{3,}/g) || []).length;
+    const answers = document.getElementById('blankAnswers').value.split('\n').map(s => s.trim()).filter(Boolean);
+    if(blanks === 0){ alert('حداقل یک جای خالی (___) در متن سؤال قرار دهید.'); return null; }
+    if(answers.length < blanks){ alert(`تعداد پاسخ‌ها (${answers.length}) کمتر از تعداد جای خالی (${blanks}) است.`); return null; }
+    q.blanks = answers.slice(0, blanks);
+    q.caseSensitive = document.getElementById('blankCase').checked;
+  }
+  else if(currentQType === 'match'){
+    const left = document.getElementById('matchLeft').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const right = document.getElementById('matchRight').value.split('\n').map(s => s.trim()).filter(Boolean);
+    if(left.length < 2 || right.length < 2){ alert('حداقل دو مورد در هر ستون لازم است.'); return null; }
+    const pairStr = document.getElementById('matchPairs').value.trim();
+    const pairs = {};
+    pairStr.split(',').forEach(p => {
+      const m = p.trim().match(/(\d+)\s*[-–→]\s*(\d+)/);
+      if(m){
+        const li = Number(m[1]) - 1, ri = Number(m[2]) - 1;
+        if(li >= 0 && li < left.length && ri >= 0 && ri < right.length) pairs[li] = ri;
+      }
+    });
+    if(Object.keys(pairs).length === 0){ alert('حداقل یک ارتباط صحیح وارد کنید (مثلاً ۱-۲).'); return null; }
+    q.left = left;
+    q.right = right;
+    q.pairs = pairs;
+  }
+  return q;
+}
+
+function clearQuestionForm(){
+  document.getElementById('qText').value = '';
+  [0,1,2,3].forEach(i => { const el = document.getElementById('opt'+i); if(el) el.value = ''; });
+  document.getElementById('qScore').value = '1';
+  document.getElementById('shortExpected').value = '';
+  document.getElementById('blankAnswers').value = '';
+  document.getElementById('matchLeft').value = '';
+  document.getElementById('matchRight').value = '';
+  document.getElementById('matchPairs').value = '';
+  document.getElementById('essayLines').value = '5';
+  document.getElementById('tfCorrect').value = 'true';
+  document.getElementById('correct').value = '0';
+  document.getElementById('shortAuto').checked = true;
+  document.getElementById('blankCase').checked = false;
+}
+
+function addOrUpdateQuestion(){
+  const q = getQuestionFromForm();
+  if(!q) return;
+  if(editingIndex >= 0){
+    draft[editingIndex] = q;
+    editingIndex = -1;
+    document.getElementById('btnAddQ').textContent = 'افزودن سؤال به آزمون';
+    document.getElementById('btnCancelEdit').classList.add('hidden');
+  } else {
+    draft.push(q);
+  }
+  clearQuestionForm();
+  renderDraft();
+}
+
+function cancelEditQuestion(){
+  editingIndex = -1;
+  clearQuestionForm();
+  document.getElementById('btnAddQ').textContent = 'افزودن سؤال به آزمون';
+  document.getElementById('btnCancelEdit').classList.add('hidden');
+}
+
+function editDraft(i){
+  const q = draft[i];
+  if(!q) return;
+  editingIndex = i;
+  currentQType = q.type || 'mcq';
+  // activate type button
+  document.querySelectorAll('#typeSelector button').forEach(b => {
+    b.classList.toggle('active', b.dataset.type === currentQType);
+  });
+  const map = {mcq:'formMcq', tf:'formTf', essay:'formEssay', short:'formShort', blank:'formBlank', match:'formMatch'};
+  Object.keys(map).forEach(t => document.getElementById(map[t]).classList.toggle('hidden', t !== currentQType));
+
+  document.getElementById('qText').value = q.text || '';
+  document.getElementById('qScore').value = q.score || 1;
+
+  if(q.type === 'mcq'){
+    (q.opts || []).forEach((o, idx) => { const el = document.getElementById('opt'+idx); if(el) el.value = o; });
+    document.getElementById('correct').value = q.correct ?? 0;
+  } else if(q.type === 'tf'){
+    document.getElementById('tfCorrect').value = q.correct ? 'true' : 'false';
+  } else if(q.type === 'essay'){
+    document.getElementById('essayLines').value = q.lines || 5;
+  } else if(q.type === 'short'){
+    document.getElementById('shortExpected').value = q.expected || '';
+    document.getElementById('shortAuto').checked = !!q.autoGrade;
+  } else if(q.type === 'blank'){
+    document.getElementById('blankAnswers').value = (q.blanks || []).join('\n');
+    document.getElementById('blankCase').checked = !!q.caseSensitive;
+  } else if(q.type === 'match'){
+    document.getElementById('matchLeft').value = (q.left || []).join('\n');
+    document.getElementById('matchRight').value = (q.right || []).join('\n');
+    const pairs = q.pairs || {};
+    document.getElementById('matchPairs').value = Object.keys(pairs).map(li => (Number(li)+1) + '-' + (Number(pairs[li])+1)).join(', ');
+  }
+
+  document.getElementById('btnAddQ').textContent = 'به‌روزرسانی سؤال';
+  document.getElementById('btnCancelEdit').classList.remove('hidden');
+  document.getElementById('qText').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function removeDraft(i){
+  if(!confirm('این سؤال از پیش‌نویس حذف شود؟')) return;
+  draft.splice(i, 1);
+  if(editingIndex === i) cancelEditQuestion();
+  else if(editingIndex > i) editingIndex--;
+  renderDraft();
+}
+
+function moveDraft(i, dir){
+  const j = i + dir;
+  if(j < 0 || j >= draft.length) return;
+  [draft[i], draft[j]] = [draft[j], draft[i]];
+  if(editingIndex === i) editingIndex = j;
+  else if(editingIndex === j) editingIndex = i;
+  renderDraft();
+}
+
+function typeLabel(t){
+  return {mcq:'چهارگزینه‌ای', tf:'صحیح/غلط', essay:'تشریحی', short:'کوتاه‌پاسخ', blank:'جای خالی', match:'وصل‌کردنی'}[t] || t;
+}
+
+function renderDraft(){
+  const el = document.getElementById('draftQuestions');
+  if(!draft.length){
+    el.innerHTML = '<p class="muted">هنوز سؤالی اضافه نشده است.</p>';
+  } else {
+    el.innerHTML = draft.map((q, i) => {
+      let extra = '';
+      if(q.type === 'mcq') extra = `پاسخ صحیح: گزینه ${fa((q.correct||0)+1)}`;
+      else if(q.type === 'tf') extra = `پاسخ: ${q.correct ? 'صحیح' : 'غلط'}`;
+      else if(q.type === 'short' && q.expected) extra = `پاسخ مورد انتظار: ${esc(q.expected)}`;
+      else if(q.type === 'blank') extra = `${fa((q.blanks||[]).length)} جای خالی`;
+      else if(q.type === 'match') extra = `${fa((q.left||[]).length)} مورد وصل‌کردنی`;
+      else if(q.type === 'essay') extra = 'تصحیح دستی';
+
+      return `<div class="item">
+        <div class="between">
+          <div>
+            <b>سؤال ${fa(i+1)}</b>
+            <span class="badge ${q.type}">${typeLabel(q.type)}</span>
+            <span class="muted"> — ${fa(q.score)} نمره</span>
+          </div>
+          <div class="draft-actions">
+            <button class="secondary" onclick="moveDraft(${i},-1)" title="بالا">↑</button>
+            <button class="secondary" onclick="moveDraft(${i},1)" title="پایین">↓</button>
+            <button class="secondary" onclick="editDraft(${i})">ویرایش</button>
+            <button class="danger" onclick="removeDraft(${i})">حذف</button>
+          </div>
+        </div>
+        <div style="margin-top:6px">${esc(q.text)}</div>
+        ${extra ? `<div class="muted" style="margin-top:4px">${extra}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+  const total = draft.reduce((s,q) => s + (Number(q.score)||0), 0);
+  document.getElementById('totalScore').textContent = fa(total);
+  document.getElementById('draftCount').textContent = fa(draft.length) + ' سؤال';
+}
+
+function clearDraft(){
+  if(draft.length && !confirm('همه سؤالات پیش‌نویس پاک شوند؟')) return;
+  draft = [];
+  editingIndex = -1;
+  editingExamId = null;
+  document.getElementById('editExamBanner').classList.add('hidden');
+  clearQuestionForm();
+  renderDraft();
+  ['examTitle','examSubject','examClass','examDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('examMinutes').value = '20';
+  document.getElementById('shuffleQ').checked = true;
+  document.getElementById('shuffleO').checked = true;
+}
+
+/* ---------- Save / Edit Exam ---------- */
+function saveExam(){
+  const title = document.getElementById('examTitle').value.trim();
+  if(!title){ alert('عنوان آزمون لازم است.'); return; }
+  if(!draft.length){ alert('حداقل یک سؤال اضافه کنید.'); return; }
+
+  const examData = {
+    title,
+    subject: document.getElementById('examSubject').value.trim(),
+    className: document.getElementById('examClass').value.trim(),
+    minutes: Math.max(0, Number(document.getElementById('examMinutes').value) || 0),
+    desc: document.getElementById('examDesc').value.trim(),
+    questions: deepClone(draft),
+    shuffleQuestions: document.getElementById('shuffleQ').checked,
+    shuffleOptions: document.getElementById('shuffleO').checked,
+    created: new Date().toISOString()
+  };
+
+  // Add new questions to bank (by text+type uniqueness) with metadata from exam
+  draft.forEach(q => {
+    const exists = db.bank.some(b => b.text === q.text && b.type === q.type);
+    if(!exists){
+      const bq = deepClone(q);
+      bq.bankId = uid('b');
+      bq.added = new Date().toISOString();
+      if(!bq.subject && examData.subject) bq.subject = examData.subject;
+      if(!bq.grade && examData.className) bq.grade = examData.className;
+      if(!bq.difficulty) bq.difficulty = '';
+      if(!bq.keywords) bq.keywords = [];
+      db.bank.push(bq);
+    }
+  });
+
+  if(editingExamId){
+    const idx = db.exams.findIndex(e => e.id === editingExamId);
+    if(idx >= 0){
+      examData.id = editingExamId;
+      examData.created = db.exams[idx].created || examData.created;
+      db.exams[idx] = examData;
+    }
+    editingExamId = null;
+    document.getElementById('editExamBanner').classList.add('hidden');
+    alert('آزمون با موفقیت به‌روزرسانی شد.');
+  } else {
+    examData.id = uid('ex');
+    db.exams.push(examData);
+    alert('آزمون روی همین دستگاه ذخیره شد.');
+  }
+
+  draft = [];
+  clearQuestionForm();
+  renderDraft();
+  ['examTitle','examSubject','examClass','examDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('examMinutes').value = '20';
+  persist();
+  showTab('dashboard');
+}
+
+function loadExamForEdit(id){
+  const e = db.exams.find(x => x.id === id);
+  if(!e) return;
+  editingExamId = id;
+  draft = deepClone(e.questions || []);
+  document.getElementById('examTitle').value = e.title || '';
+  document.getElementById('examSubject').value = e.subject || '';
+  document.getElementById('examClass').value = e.className || '';
+  document.getElementById('examMinutes').value = e.minutes ?? 20;
+  document.getElementById('examDesc').value = e.desc || '';
+  document.getElementById('shuffleQ').checked = e.shuffleQuestions !== false;
+  document.getElementById('shuffleO').checked = e.shuffleOptions !== false;
+  document.getElementById('editExamBanner').classList.remove('hidden');
+  renderDraft();
+  showTab('builder');
+}
+
+function deleteExam(id){
+  if(!confirm('این آزمون و تمام نتایج مرتبط با آن حذف شود؟ این عمل قابل بازگشت نیست مگر از پشتیبان استفاده کنید.')) return;
+  db.exams = db.exams.filter(e => e.id !== id);
+  // optionally keep results; we keep them for history
+  persist();
+}
+
+/* ---------- Dashboard Refresh ---------- */
+function refresh(){
+  document.getElementById('examCount').textContent = fa(db.exams.length);
+  document.getElementById('questionCount').textContent = fa(db.exams.reduce((n,e) => n + (e.questions||[]).length, 0));
+  document.getElementById('bankCount').textContent = fa(db.bank.length);
+  document.getElementById('resultCount').textContent = fa(db.results.length);
+
+  const list = document.getElementById('examList');
+  if(!db.exams.length){
+    list.innerHTML = '<p class="muted">هنوز آزمونی نساخته‌اید.</p>';
+  } else {
+    list.innerHTML = db.exams.map(e => {
+      const types = [...new Set((e.questions||[]).map(q => q.type || 'mcq'))].map(t => typeLabel(t)).join('، ');
+      return `<div class="item">
+        <div class="between">
+          <b>${esc(e.title)}</b>
+          <div class="row">
+            <button class="secondary" onclick="loadExamForEdit('${e.id}')">ویرایش</button>
+            <button class="secondary" onclick="preparePrint('${e.id}')">برگه</button>
+            <button class="danger" onclick="deleteExam('${e.id}')">حذف</button>
+          </div>
+        </div>
+        <div class="muted">${esc(e.subject || '—')} | ${esc(e.className || '—')} | ${fa((e.questions||[]).length)} سؤال | ${fa(e.minutes||0)} دقیقه</div>
+        <div class="muted" style="margin-top:2px">انواع: ${esc(types)}</div>
+        <div class="row" style="margin-top:6px">
+          <button onclick="selectExam('${e.id}')">آماده‌سازی برای دانش‌آموز</button>
+          <button class="secondary" onclick="exportExam('${e.id}')">خروجی JSON</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  fillStudentSelect();
+}
+
+/* ---------- Student Side ---------- */
+function fillStudentSelect(){
+  const s = document.getElementById('studentExam');
+  if(!db.exams.length){
+    s.innerHTML = '<option value="">آزمونی وجود ندارد</option>';
+    return;
+  }
+  s.innerHTML = db.exams.map(e => `<option value="${e.id}">${esc(e.title)} — ${esc(e.className||'')}</option>`).join('');
+}
+
+function selectExam(id){
+  showTab('student');
+  document.getElementById('studentExam').value = id;
+}
+
+function startExam(){
+  const examId = document.getElementById('studentExam').value;
+  const e = db.exams.find(x => x.id === examId);
+  const name = document.getElementById('studentName').value.trim();
+  if(!e || !name){ alert('آزمون و نام دانش‌آموز را مشخص کنید.'); return; }
+
+  // prepare session questions
+  let qs = deepClone(e.questions || []);
+  if(e.shuffleQuestions !== false) shuffle(qs);
+
+  qs = qs.map(q => {
+    if((q.type === 'mcq' || !q.type) && e.shuffleOptions !== false && Array.isArray(q.opts)){
+      const pairs = q.opts.map((o,i) => ({o, i}));
+      shuffle(pairs);
+      const correct = pairs.findIndex(p => p.i === q.correct);
+      return { ...q, opts: pairs.map(p => p.o), correct, _origCorrect: q.correct };
+    }
+    if(q.type === 'match' && e.shuffleOptions !== false){
+      // shuffle right column display order but keep mapping
+      const rightIdx = q.right.map((_,i) => i);
+      shuffle(rightIdx);
+      const newRight = rightIdx.map(i => q.right[i]);
+      const newPairs = {};
+      Object.keys(q.pairs || {}).forEach(li => {
+        const oldRi = q.pairs[li];
+        const newRi = rightIdx.indexOf(oldRi);
+        newPairs[li] = newRi;
+      });
+      return { ...q, right: newRight, pairs: newPairs, _rightOrder: rightIdx };
+    }
+    return q;
+  });
+
+  current = {
+    id: e.id,
+    title: e.title,
+    questions: qs,
+    original: e
+  };
+  index = 0;
+  answers = {};
+
+  document.getElementById('studentStart').classList.add('hidden');
+  document.getElementById('takingExam').classList.remove('hidden');
+  document.getElementById('studentDone').classList.add('hidden');
+  document.getElementById('examHeading').textContent = e.title;
+
+  if(e.minutes > 0){
+    remaining = e.minutes * 60;
+    updateTimer();
+    timerId = setInterval(() => {
+      remaining--;
+      updateTimer();
+      if(remaining <= 0){ clearInterval(timerId); submitExam(true); }
+    }, 1000);
+  } else {
+    document.getElementById('timer').textContent = 'بدون محدودیت زمانی';
+  }
+  renderQuestion();
+}
+
+function updateTimer(){
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  document.getElementById('timer').textContent = fa(m) + ':' + fa(String(s).padStart(2,'0'));
+}
+
+function renderQuestion(){
+  const q = current.questions[index];
+  document.getElementById('questionPosition').textContent = `سؤال ${fa(index+1)} از ${fa(current.questions.length)} — ${typeLabel(q.type||'mcq')}`;
+  document.getElementById('studentQuestion').textContent = q.text;
+  const box = document.getElementById('studentOptions');
+  const ans = answers[index];
+
+  if(q.type === 'mcq' || !q.type){
+    box.innerHTML = (q.opts||[]).map((o,i) =>
+      `<label class="option"><input type="radio" name="answer" value="${i}" ${ans===i?'checked':''}> ${esc(o)}</label>`
+    ).join('');
+  }
+  else if(q.type === 'tf'){
+    box.innerHTML = `
+      <label class="option"><input type="radio" name="answer" value="true" ${ans===true?'checked':''}> صحیح</label>
+      <label class="option"><input type="radio" name="answer" value="false" ${ans===false?'checked':''}> غلط</label>`;
+  }
+  else if(q.type === 'essay'){
+    const lines = q.lines || 5;
+    box.innerHTML = `<textarea id="essayAns" rows="${lines}" placeholder="پاسخ خود را بنویسید...">${esc(ans||'')}</textarea>`;
+  }
+  else if(q.type === 'short'){
+    box.innerHTML = `<input id="shortAns" type="text" placeholder="پاسخ کوتاه" value="${esc(ans||'')}">`;
+  }
+  else if(q.type === 'blank'){
+    // replace ___ with inputs
+    let html = esc(q.text).replace(/_{3,}/g, () => {
+      return `<input type="text" class="blank-input" style="width:100px;display:inline-block;margin:0 4px" placeholder="...">`;
+    });
+    // note: we show original text with inputs; better to rebuild
+    const parts = q.text.split(/_{3,}/);
+    let rebuilt = '';
+    const prev = Array.isArray(ans) ? ans : [];
+    parts.forEach((p, i) => {
+      rebuilt += esc(p);
+      if(i < parts.length - 1){
+        rebuilt += `<input type="text" class="blank-input" data-bi="${i}" style="width:110px;display:inline-block;margin:0 4px;padding:6px" value="${esc(prev[i]||'')}" placeholder="...">`;
+      }
+    });
+    box.innerHTML = `<div style="line-height:2.2">${rebuilt}</div>`;
+  }
+  else if(q.type === 'match'){
+    const left = q.left || [];
+    const right = q.right || [];
+    const prev = (ans && typeof ans === 'object') ? ans : {};
+    let html = '<div class="match-cols"><div><b>ستون الف</b>';
+    left.forEach((item, li) => {
+      html += `<div class="match-item">${fa(li+1)}. ${esc(item)}
+        <select data-li="${li}" class="match-sel" style="width:100%;margin-top:4px">
+          <option value="">— انتخاب —</option>
+          ${right.map((r,ri) => `<option value="${ri}" ${prev[li]==ri?'selected':''}>${fa(ri+1)}. ${esc(r)}</option>`).join('')}
+        </select></div>`;
+    });
+    html += '</div><div><b>ستون ب</b>';
+    right.forEach((r,ri) => { html += `<div class="match-item">${fa(ri+1)}. ${esc(r)}</div>`; });
+    html += '</div></div>';
+    box.innerHTML = html;
+  }
+  else {
+    box.innerHTML = '<p class="muted">نوع سؤال پشتیبانی نمی‌شود.</p>';
+  }
+}
+
+function capture(){
+  if(!current) return;
+  const q = current.questions[index];
+  if(q.type === 'mcq' || !q.type){
+    const a = document.querySelector('input[name="answer"]:checked');
+    if(a) answers[index] = Number(a.value);
+  }
+  else if(q.type === 'tf'){
+    const a = document.querySelector('input[name="answer"]:checked');
+    if(a) answers[index] = a.value === 'true';
+  }
+  else if(q.type === 'essay'){
+    const el = document.getElementById('essayAns');
+    if(el) answers[index] = el.value;
+  }
+  else if(q.type === 'short'){
+    const el = document.getElementById('shortAns');
+    if(el) answers[index] = el.value.trim();
+  }
+  else if(q.type === 'blank'){
+    const inputs = document.querySelectorAll('.blank-input');
+    answers[index] = Array.from(inputs).map(inp => inp.value.trim());
+  }
+  else if(q.type === 'match'){
+    const sels = document.querySelectorAll('.match-sel');
+    const obj = {};
+    sels.forEach(sel => {
+      const li = Number(sel.dataset.li);
+      if(sel.value !== '') obj[li] = Number(sel.value);
+    });
+    answers[index] = obj;
+  }
+}
+
+function nextQuestion(){ capture(); if(index < current.questions.length - 1){ index++; renderQuestion(); } }
+function prevQuestion(){ capture(); if(index > 0){ index--; renderQuestion(); } }
+
+function gradeQuestion(q, ans){
+  // returns { score, max, auto, feedback }
+  const max = Number(q.score) || 0;
+  if(ans === undefined || ans === null || ans === '') return { score: 0, max, auto: true, correct: false };
+
+  if(q.type === 'mcq' || !q.type){
+    const ok = ans === q.correct;
+    return { score: ok ? max : 0, max, auto: true, correct: ok };
+  }
+  if(q.type === 'tf'){
+    const ok = ans === q.correct;
+    return { score: ok ? max : 0, max, auto: true, correct: ok };
+  }
+  if(q.type === 'short'){
+    if(q.autoGrade && q.expected){
+      const ok = String(ans).trim().toLowerCase() === String(q.expected).trim().toLowerCase();
+      return { score: ok ? max : 0, max, auto: true, correct: ok };
+    }
+    return { score: 0, max, auto: false, correct: null }; // needs manual
+  }
+  if(q.type === 'essay'){
+    return { score: 0, max, auto: false, correct: null };
+  }
+  if(q.type === 'blank'){
+    const expected = q.blanks || [];
+    const given = Array.isArray(ans) ? ans : [];
+    let correctCount = 0;
+    expected.forEach((exp, i) => {
+      let g = (given[i] || '').trim();
+      let e = String(exp).trim();
+      if(!q.caseSensitive){ g = g.toLowerCase(); e = e.toLowerCase(); }
+      if(g === e) correctCount++;
+    });
+    const ratio = expected.length ? correctCount / expected.length : 0;
+    const sc = Math.round(ratio * max * 100) / 100;
+    return { score: sc, max, auto: true, correct: ratio === 1 };
+  }
+  if(q.type === 'match'){
+    const pairs = q.pairs || {};
+    const keys = Object.keys(pairs);
+    if(!keys.length) return { score: 0, max, auto: true, correct: false };
+    let ok = 0;
+    keys.forEach(li => {
+      if(ans && Number(ans[li]) === Number(pairs[li])) ok++;
+    });
+    const ratio = ok / keys.length;
+    const sc = Math.round(ratio * max * 100) / 100;
+    return { score: sc, max, auto: true, correct: ratio === 1 };
+  }
+  return { score: 0, max, auto: true, correct: false };
+}
+
+function submitExam(auto = false){
+  if(!current) return;
+  capture();
+  if(!auto && !confirm('آزمون تحویل داده شود؟ پس از تحویل امکان ویرایش پاسخ‌ها نیست.')) return;
+  if(timerId){ clearInterval(timerId); timerId = null; }
+
+  const name = document.getElementById('studentName').value.trim();
+  const cls = document.getElementById('studentClass').value.trim();
+  let autoScore = 0, maxScore = 0;
+  let pendingManual = false;
+  const details = [];
+
+  current.questions.forEach((q, i) => {
+    const g = gradeQuestion(q, answers[i]);
+    maxScore += g.max;
+    if(g.auto) autoScore += g.score;
+    else pendingManual = true;
+    details.push(g);
+  });
+
+  const result = {
+    id: uid('r'),
+    examId: current.id,
+    examTitle: current.title,
+    name,
+    className: cls,
+    answers: deepClone(answers),
+    sessionQuestions: deepClone(current.questions),
+    score: autoScore,          // current total (auto only until manual done)
+    autoScore,
+    max: maxScore,
+    pendingManual,
+    manualScores: {},          // qIndex -> score given by teacher
+    details,                   // per-question grade info at submit time
+    submitted: new Date().toISOString()
+  };
+
+  db.results.push(result);
+  persist();
+
+  document.getElementById('takingExam').classList.add('hidden');
+  const done = document.getElementById('studentDone');
+  done.classList.remove('hidden');
+  let msg = `<div class="notice success"><h3>آزمون ثبت شد</h3>
+    <p>${esc(name)}، پاسخ‌ها روی همین دستگاه ذخیره شدند.</p>
+    <h2>نمره فعلی: ${fa(autoScore)} از ${fa(maxScore)}</h2>`;
+  if(pendingManual) msg += `<p class="pending">برخی سؤالات نیاز به تصحیح دستی دارند. نمره نهایی پس از تصحیح دبیر اعلام می‌شود.</p>`;
+  if(auto) msg += `<p>زمان آزمون به پایان رسید.</p>`;
+  msg += `</div><button onclick="resetStudent()">بازگشت</button>`;
+  done.innerHTML = msg;
+  current = null;
+}
+
+function resetStudent(){
+  document.getElementById('studentStart').classList.remove('hidden');
+  document.getElementById('studentDone').classList.add('hidden');
+  document.getElementById('studentName').value = '';
+  document.getElementById('studentClass').value = '';
+}
+
+/* ---------- Results & Manual Grading ---------- */
+function renderResults(){
+  const el = document.getElementById('resultsList');
+  if(!db.results.length){
+    el.innerHTML = '<p class="muted">هنوز نتیجه‌ای ثبت نشده است.</p>';
+    return;
+  }
+  el.innerHTML = db.results.slice().reverse().map(r => {
+    const pct = r.max ? Math.round((r.score / r.max) * 100) : 0;
+    const pending = r.pendingManual ? '<span class="pending"> (نیاز به تصحیح دستی)</span>' : '';
+    return `<div class="item">
+      <b>${esc(r.name)}</b> — ${esc(r.className || '')}
+      <div>${esc(r.examTitle)}</div>
+      <strong>${fa(r.score)} از ${fa(r.max)} (${fa(pct)}٪)</strong>${pending}
+      <div class="muted">${new Date(r.submitted).toLocaleString('fa-IR')}</div>
+      <div class="row" style="margin-top:6px">
+        <button class="secondary" onclick="showResultDetail('${r.id}')">جزئیات</button>
+        ${r.pendingManual ? `<button class="orange" onclick="openManualGrade('${r.id}')">تصحیح دستی</button>` : ''}
+        <button class="danger" onclick="deleteResult('${r.id}')">حذف</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function deleteResult(id){
+  if(!confirm('این نتیجه حذف شود؟')) return;
+  db.results = db.results.filter(r => r.id !== id);
+  persist();
+  renderResults();
+}
+
+function showResultDetail(id){
+  const r = db.results.find(x => x.id === id);
+  if(!r){ alert('نتیجه یافت نشد.'); return; }
+  const qs = r.sessionQuestions || [];
+  let html = qs.map((q, i) => {
+    const ans = r.answers[i];
+    const g = gradeQuestion(q, ans);
+    let ansText = 'بدون پاسخ';
+    if(ans !== undefined && ans !== null && ans !== ''){
+      if(q.type === 'mcq' || !q.type) ansText = (q.opts && q.opts[ans] !== undefined) ? q.opts[ans] : String(ans);
+      else if(q.type === 'tf') ansText = ans ? 'صحیح' : 'غلط';
+      else if(q.type === 'blank') ansText = Array.isArray(ans) ? ans.join(' | ') : String(ans);
+      else if(q.type === 'match') ansText = JSON.stringify(ans);
+      else ansText = String(ans);
+    }
+    let correctText = '';
+    if(q.type === 'mcq' || !q.type) correctText = (q.opts && q.opts[q.correct] !== undefined) ? q.opts[q.correct] : '';
+    else if(q.type === 'tf') correctText = q.correct ? 'صحیح' : 'غلط';
+    else if(q.type === 'short') correctText = q.expected || '—';
+    else if(q.type === 'blank') correctText = (q.blanks || []).join(' | ');
+    else if(q.type === 'match') correctText = Object.keys(q.pairs||{}).map(li => `${Number(li)+1}→${Number(q.pairs[li])+1}`).join(', ');
+
+    const manual = r.manualScores && r.manualScores[i] !== undefined;
+    const finalSc = manual ? r.manualScores[i] : (g.auto ? g.score : null);
+    let status = '';
+    if(manual) status = `<strong style="color:var(--green)">نمره دستی: ${fa(finalSc)}</strong>`;
+    else if(g.auto) status = g.correct ? '<strong style="color:var(--green)">درست</strong>' : '<strong style="color:var(--red)">نادرست</strong>';
+    else status = '<span class="pending">منتظر تصحیح دستی</span>';
+
+    return `<div class="item">
+      <b>سؤال ${fa(i+1)} (${typeLabel(q.type||'mcq')}) — ${fa(q.score)} نمره</b>
+      <p>${esc(q.text)}</p>
+      <p>پاسخ دانش‌آموز: ${esc(ansText)}</p>
+      ${correctText ? `<p>پاسخ صحیح: ${esc(correctText)}</p>` : ''}
+      <p>${status}</p>
+    </div>`;
+  }).join('');
+
+  const w = window.open('', '_blank');
+  if(w){
+    w.document.write(`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>جزئیات پاسخ</title>
+      <style>body{font-family:tahoma;padding:16px;line-height:1.7}.item{border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:8px}</style></head>
+      <body><h2>${esc(r.name)} — ${esc(r.examTitle)}</h2>
+      <p>نمره: ${fa(r.score)} از ${fa(r.max)}${r.pendingManual ? ' (ناقص — نیاز به تصحیح دستی)' : ''}</p>
+      ${html}<button onclick="window.print()">چاپ</button></body></html>`);
+    w.document.close();
+  }
+}
+
+function openManualGrade(id){
+  const r = db.results.find(x => x.id === id);
+  if(!r) return;
+  const qs = r.sessionQuestions || [];
+  let html = `<h3>تصحیح دستی — ${esc(r.name)}</h3>`;
+  qs.forEach((q, i) => {
+    const g = gradeQuestion(q, r.answers[i]);
+    if(g.auto && q.type !== 'short') return; // only show non-auto or short that needs review
+    if(g.auto && q.type === 'short' && q.autoGrade) return;
+
+    let ansText = r.answers[i];
+    if(Array.isArray(ansText)) ansText = ansText.join(' | ');
+    else if(typeof ansText === 'object') ansText = JSON.stringify(ansText);
+    const currentManual = r.manualScores[i];
+    html += `<div class="item">
+      <b>سؤال ${fa(i+1)} — بارم ${fa(q.score)}</b>
+      <p>${esc(q.text)}</p>
+      <p class="muted">پاسخ دانش‌آموز: ${esc(String(ansText ?? 'بدون پاسخ'))}</p>
+      <label>نمره اختصاص‌یافته (۰ تا ${fa(q.score)})</label>
+      <input type="number" class="score-input" id="man_${i}" min="0" max="${q.score}" step="0.25" value="${currentManual !== undefined ? currentManual : ''}">
+    </div>`;
+  });
+  html += `<div class="row"><button class="green" onclick="saveManualGrade('${id}')">ذخیره نمرات دستی</button>
+    <button class="secondary" onclick="renderResults()">انصراف</button></div>`;
+
+  document.getElementById('resultsList').innerHTML = html;
+}
+
+function saveManualGrade(id){
+  const r = db.results.find(x => x.id === id);
+  if(!r) return;
+  const qs = r.sessionQuestions || [];
+  let total = r.autoScore || 0;
+  let stillPending = false;
+
+  qs.forEach((q, i) => {
+    const g = gradeQuestion(q, r.answers[i]);
+    if(g.auto && !(q.type === 'short' && !q.autoGrade)) {
+      // already in autoScore
+      return;
+    }
+    const el = document.getElementById('man_' + i);
+    if(el && el.value !== ''){
+      const sc = Math.min(Number(q.score), Math.max(0, Number(el.value)));
+      r.manualScores[i] = sc;
+      total += sc;
+    } else {
+      stillPending = true;
+    }
+  });
+
+  // recalculate total properly
+  total = 0;
+  qs.forEach((q, i) => {
+    const g = gradeQuestion(q, r.answers[i]);
+    if(r.manualScores[i] !== undefined) total += Number(r.manualScores[i]);
+    else if(g.auto) total += g.score;
+    else stillPending = true;
+  });
+
+  r.score = Math.round(total * 100) / 100;
+  r.pendingManual = stillPending;
+  persist();
+  alert(stillPending ? 'نمرات ذخیره شد. هنوز برخی سؤالات بدون نمره هستند.' : 'تصحیح کامل شد. نمره نهایی ثبت گردید.');
+  renderResults();
+}
+
+function sortResults(mode){
+  let arr = db.results.slice();
+  if(mode === 'score') arr.sort((a,b) => (b.score/(b.max||1)) - (a.score/(a.max||1)));
+  else arr.sort((a,b) => (a.name||'').localeCompare(b.name||'', 'fa'));
+  // temporarily render sorted (does not change storage order)
+  const el = document.getElementById('resultsList');
+  el.innerHTML = arr.map(r => {
+    const pct = r.max ? Math.round((r.score / r.max) * 100) : 0;
+    const pending = r.pendingManual ? '<span class="pending"> (نیاز به تصحیح دستی)</span>' : '';
+    return `<div class="item">
+      <b>${esc(r.name)}</b> — ${esc(r.className||'')}
+      <div>${esc(r.examTitle)}</div>
+      <strong>${fa(r.score)} از ${fa(r.max)} (${fa(pct)}٪)</strong>${pending}
+      <div class="muted">${new Date(r.submitted).toLocaleString('fa-IR')}</div>
+      <button class="secondary" onclick="showResultDetail('${r.id}')">جزئیات</button>
+      ${r.pendingManual ? `<button class="orange" onclick="openManualGrade('${r.id}')">تصحیح دستی</button>` : ''}
+    </div>`;
+  }).join('');
+}
+
+/* ---------- Bank (v0.5 Professional) ---------- */
+let bankSelected = new Set();
+
+function fillBankFilters(){
+  const subjects = [...new Set(db.bank.map(q => q.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));
+  const grades = [...new Set(db.bank.map(q => q.grade).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));
+  const subEl = document.getElementById('bankFilterSubject');
+  const grEl = document.getElementById('bankFilterGrade');
+  if(subEl){
+    const cur = subEl.value;
+    subEl.innerHTML = '<option value="">همه درس‌ها</option>' + subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if(subjects.includes(cur)) subEl.value = cur;
+  }
+  if(grEl){
+    const cur = grEl.value;
+    grEl.innerHTML = '<option value="">همه پایه‌ها</option>' + grades.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+    if(grades.includes(cur)) grEl.value = cur;
+  }
+}
+
+function getFilteredBank(){
+  const search = (document.getElementById('bankSearch')?.value || '').trim().toLowerCase();
+  const type = document.getElementById('bankFilterType')?.value || '';
+  const subject = document.getElementById('bankFilterSubject')?.value || '';
+  const grade = document.getElementById('bankFilterGrade')?.value || '';
+  const diff = document.getElementById('bankFilterDiff')?.value || '';
+  return db.bank.filter(q => {
+    if(search && !(q.text||'').toLowerCase().includes(search)) return false;
+    if(type && (q.type||'mcq') !== type) return false;
+    if(subject && q.subject !== subject) return false;
+    if(grade && q.grade !== grade) return false;
+    if(diff && q.difficulty !== diff) return false;
+    return true;
+  });
+}
+
+function diffLabel(d){
+  return {easy:'آسان', medium:'متوسط', hard:'دشوار'}[d] || '';
+}
+
+function renderBank(){
+  const el = document.getElementById('bankList');
+  if(!el) return;
+  if(!db.bank.length){
+    el.innerHTML = '<p class="muted">هنوز سؤالی در بانک نیست. با ذخیره آزمون‌ها، سؤالات جدید به بانک اضافه می‌شوند.</p>';
+    updateBankSelCount();
+    return;
+  }
+  const filtered = getFilteredBank();
+  if(!filtered.length){
+    el.innerHTML = '<p class="muted">با فیلتر فعلی سؤالی یافت نشد.</p>';
+    updateBankSelCount();
+    return;
+  }
+  el.innerHTML = filtered.map((q, i) => {
+    const checked = bankSelected.has(q.bankId) ? 'checked' : '';
+    const meta = [
+      q.subject ? `درس: ${esc(q.subject)}` : '',
+      q.grade ? `پایه: ${esc(q.grade)}` : '',
+      q.chapter ? `فصل: ${esc(q.chapter)}` : '',
+      q.difficulty ? diffLabel(q.difficulty) : ''
+    ].filter(Boolean).join(' | ');
+    return `<div class="item">
+      <div class="between">
+        <div class="row">
+          <label class="check-row" style="margin:0"><input type="checkbox" class="bank-cb" data-id="${q.bankId}" ${checked} onchange="toggleBankItem('${q.bankId}', this.checked)"></label>
+          <b>سؤال ${fa(i+1)}</b>
+          <span class="badge ${q.type||'mcq'}">${typeLabel(q.type||'mcq')}</span>
+        </div>
+        <div class="row">
+          <button class="secondary" onclick="openBankEdit('${q.bankId}')">ویرایش</button>
+          <button class="secondary" onclick="duplicateBankItem('${q.bankId}')">تکثیر</button>
+          <button class="danger" onclick="deleteBankItem('${q.bankId}')">حذف</button>
+        </div>
+      </div>
+      <p style="margin:6px 0">${esc(q.text)}</p>
+      <div class="muted">بارم: ${fa(q.score)}${meta ? ' | ' + meta : ''}</div>
+      <button onclick="addBankToDraft('${q.bankId}')" style="margin-top:6px">افزودن به پیش‌نویس آزمون</button>
+    </div>`;
+  }).join('');
+  updateBankSelCount();
+  // sync select-all checkbox
+  const allCb = document.getElementById('bankSelectAll');
+  if(allCb){
+    const ids = filtered.map(q => q.bankId);
+    allCb.checked = ids.length > 0 && ids.every(id => bankSelected.has(id));
+  }
+}
+
+function updateBankSelCount(){
+  const el = document.getElementById('bankSelCount');
+  if(el) el.textContent = fa(bankSelected.size) + ' مورد انتخاب شده';
+}
+
+function toggleBankItem(id, on){
+  if(on) bankSelected.add(id); else bankSelected.delete(id);
+  updateBankSelCount();
+}
+
+function toggleBankSelectAll(){
+  const on = document.getElementById('bankSelectAll').checked;
+  const filtered = getFilteredBank();
+  filtered.forEach(q => {
+    if(on) bankSelected.add(q.bankId); else bankSelected.delete(q.bankId);
+  });
+  renderBank();
+}
+
+function addBankToDraft(bankId){
+  const q = db.bank.find(x => x.bankId === bankId);
+  if(!q) return;
+  const copy = deepClone(q);
+  delete copy.bankId;
+  delete copy.added;
+  delete copy.keywords;
+  delete copy.notes;
+  draft.push(copy);
+  renderDraft();
+  showTab('builder');
+  alert('سؤال به پیش‌نویس اضافه شد.');
+}
+
+function addSelectedToDraft(){
+  if(!bankSelected.size){ alert('هیچ سؤالی انتخاب نشده است.'); return; }
+  let n = 0;
+  bankSelected.forEach(id => {
+    const q = db.bank.find(x => x.bankId === id);
+    if(!q) return;
+    const copy = deepClone(q);
+    delete copy.bankId; delete copy.added; delete copy.keywords; delete copy.notes;
+    draft.push(copy);
+    n++;
+  });
+  bankSelected.clear();
+  renderDraft();
+  showTab('builder');
+  alert(fa(n) + ' سؤال به پیش‌نویس اضافه شد.');
+}
+
+function deleteBankItem(bankId){
+  if(!confirm('این سؤال از بانک حذف شود؟')) return;
+  db.bank = db.bank.filter(q => q.bankId !== bankId);
+  bankSelected.delete(bankId);
+  persist();
+  fillBankFilters();
+  renderBank();
+}
+
+function deleteSelectedBank(){
+  if(!bankSelected.size){ alert('هیچ سؤالی انتخاب نشده است.'); return; }
+  if(!confirm(fa(bankSelected.size) + ' سؤال انتخاب‌شده از بانک حذف شود؟ این عمل قابل بازگشت نیست مگر از پشتیبان استفاده کنید.')) return;
+  db.bank = db.bank.filter(q => !bankSelected.has(q.bankId));
+  bankSelected.clear();
+  persist();
+  fillBankFilters();
+  renderBank();
+  alert('سؤالات انتخاب‌شده حذف شدند.');
+}
+
+function deleteAllBank(){
+  if(!db.bank.length){ alert('بانک خالی است.'); return; }
+  if(!confirm('همه ' + fa(db.bank.length) + ' سؤال بانک حذف شود؟ این عمل قابل بازگشت نیست مگر از پشتیبان استفاده کنید.')) return;
+  if(!confirm('آیا کاملاً مطمئن هستید؟')) return;
+  db.bank = [];
+  bankSelected.clear();
+  persist();
+  fillBankFilters();
+  renderBank();
+  alert('بانک سؤال کاملاً پاک شد.');
+}
+
+function duplicateBankItem(bankId){
+  const q = db.bank.find(x => x.bankId === bankId);
+  if(!q) return;
+  const copy = deepClone(q);
+  copy.bankId = uid('b');
+  copy.added = new Date().toISOString();
+  copy.text = (copy.text || '') + ' (کپی)';
+  db.bank.push(copy);
+  persist();
+  renderBank();
+  alert('سؤال تکثیر شد.');
+}
+
+function openBankEdit(bankId){
+  const q = db.bank.find(x => x.bankId === bankId);
+  if(!q) return;
+  document.getElementById('bankEditId').value = bankId;
+  document.getElementById('bankEditText').value = q.text || '';
+  document.getElementById('bankEditType').value = q.type || 'mcq';
+  document.getElementById('bankEditScore').value = q.score || 1;
+  document.getElementById('bankEditSubject').value = q.subject || '';
+  document.getElementById('bankEditGrade').value = q.grade || '';
+  document.getElementById('bankEditChapter').value = q.chapter || '';
+  document.getElementById('bankEditDiff').value = q.difficulty || '';
+  document.getElementById('bankEditKeywords').value = Array.isArray(q.keywords) ? q.keywords.join('، ') : (q.keywords || '');
+  document.getElementById('bankEditNotes').value = q.notes || '';
+
+  // type-specific extra fields
+  const extra = document.getElementById('bankEditExtra');
+  let extraHtml = '';
+  if((q.type||'mcq') === 'mcq' && q.opts){
+    extraHtml = '<label>گزینه‌ها (هر خط یک گزینه)</label><textarea id="bankEditOpts">' + esc((q.opts||[]).join('\n')) + '</textarea>';
+    extraHtml += '<label>شماره گزینه صحیح (۱ تا ۴)</label><input id="bankEditCorrect" type="number" min="1" max="4" value="' + ((q.correct||0)+1) + '">';
+  } else if(q.type === 'tf'){
+    extraHtml = '<label>پاسخ صحیح</label><select id="bankEditTf"><option value="true"'+(q.correct?' selected':'')+'>صحیح</option><option value="false"'+(!q.correct?' selected':'')+'>غلط</option></select>';
+  } else if(q.type === 'short'){
+    extraHtml = '<label>پاسخ مورد انتظار</label><input id="bankEditExpected" value="'+esc(q.expected||'')+'">';
+  } else if(q.type === 'blank'){
+    extraHtml = '<label>پاسخ‌های جای خالی (هر خط یکی)</label><textarea id="bankEditBlanks">' + esc((q.blanks||[]).join('\n')) + '</textarea>';
+  }
+  extra.innerHTML = extraHtml;
+
+  document.getElementById('bankEditPanel').classList.remove('hidden');
+  document.getElementById('bankEditPanel').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function cancelBankEdit(){
+  document.getElementById('bankEditPanel').classList.add('hidden');
+}
+
+function saveBankEdit(){
+  const id = document.getElementById('bankEditId').value;
+  const q = db.bank.find(x => x.bankId === id);
+  if(!q) return;
+  const text = document.getElementById('bankEditText').value.trim();
+  if(!text){ alert('متن سؤال نمی‌تواند خالی باشد.'); return; }
+  q.text = text;
+  q.score = Number(document.getElementById('bankEditScore').value) || 1;
+  q.subject = document.getElementById('bankEditSubject').value.trim();
+  q.grade = document.getElementById('bankEditGrade').value.trim();
+  q.chapter = document.getElementById('bankEditChapter').value.trim();
+  q.difficulty = document.getElementById('bankEditDiff').value || '';
+  const kw = document.getElementById('bankEditKeywords').value.trim();
+  q.keywords = kw ? kw.split(/[,،]/).map(s => s.trim()).filter(Boolean) : [];
+  q.notes = document.getElementById('bankEditNotes').value.trim();
+
+  if((q.type||'mcq') === 'mcq'){
+    const optsEl = document.getElementById('bankEditOpts');
+    if(optsEl){
+      const opts = optsEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+      if(opts.length >= 2) q.opts = opts;
+    }
+    const cEl = document.getElementById('bankEditCorrect');
+    if(cEl) q.correct = Math.max(0, Number(cEl.value) - 1);
+  } else if(q.type === 'tf'){
+    const tEl = document.getElementById('bankEditTf');
+    if(tEl) q.correct = tEl.value === 'true';
+  } else if(q.type === 'short'){
+    const eEl = document.getElementById('bankEditExpected');
+    if(eEl){ q.expected = eEl.value.trim(); q.autoGrade = !!q.expected; }
+  } else if(q.type === 'blank'){
+    const bEl = document.getElementById('bankEditBlanks');
+    if(bEl) q.blanks = bEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+  }
+
+  persist();
+  fillBankFilters();
+  renderBank();
+  cancelBankEdit();
+  alert('سؤال بانک به‌روزرسانی شد.');
+}
+
+function editSelectedBank(){
+  if(bankSelected.size !== 1){
+    alert(bankSelected.size === 0 ? 'یک سؤال را برای ویرایش انتخاب کنید.' : 'فقط یک سؤال را برای ویرایش انتخاب کنید.');
+    return;
+  }
+  const id = [...bankSelected][0];
+  openBankEdit(id);
+}
+
+/* ---------- Smart Exam Builder (v0.5) ---------- */
+function previewSmartPool(){
+  const pool = getSmartPool();
+  const el = document.getElementById('smartResult');
+  el.classList.remove('hidden');
+  el.className = 'notice info';
+  el.innerHTML = `در بانک با فیلتر فعلی: <b>${fa(pool.easy.length)}</b> آسان، <b>${fa(pool.medium.length)}</b> متوسط، <b>${fa(pool.hard.length)}</b> دشوار، <b>${fa(pool.any.length)}</b> بدون سطح — جمع: <b>${fa(pool.all.length)}</b>`;
+}
+
+function getSmartPool(){
+  const type = document.getElementById('smartType').value;
+  const subj = document.getElementById('smartFilterSubject').value.trim();
+  const grade = document.getElementById('smartFilterGrade').value.trim();
+  const chapter = document.getElementById('smartFilterChapter').value.trim();
+  let list = db.bank.slice();
+  if(type) list = list.filter(q => (q.type||'mcq') === type);
+  if(subj) list = list.filter(q => (q.subject||'').includes(subj));
+  if(grade) list = list.filter(q => (q.grade||'').includes(grade));
+  if(chapter) list = list.filter(q => (q.chapter||'').includes(chapter));
+  return {
+    easy: list.filter(q => q.difficulty === 'easy'),
+    medium: list.filter(q => q.difficulty === 'medium'),
+    hard: list.filter(q => q.difficulty === 'hard'),
+    any: list.filter(q => !q.difficulty),
+    all: list
+  };
+}
+
+function pickRandom(arr, n){
+  const a = arr.slice();
+  shuffle(a);
+  return a.slice(0, Math.min(n, a.length));
+}
+
+function buildSmartExam(){
+  const title = document.getElementById('smartTitle').value.trim();
+  if(!title){ alert('عنوان آزمون را وارد کنید.'); return; }
+  const nEasy = Number(document.getElementById('smartEasy').value) || 0;
+  const nMed = Number(document.getElementById('smartMedium').value) || 0;
+  const nHard = Number(document.getElementById('smartHard').value) || 0;
+  const nAny = Number(document.getElementById('smartAny').value) || 0;
+  const totalWanted = nEasy + nMed + nHard + nAny;
+  if(totalWanted < 1){ alert('حداقل یک سؤال درخواست کنید.'); return; }
+
+  const pool = getSmartPool();
+  const warnings = [];
+  if(nEasy > pool.easy.length) warnings.push(`آسان: درخواست ${fa(nEasy)}، موجود ${fa(pool.easy.length)}`);
+  if(nMed > pool.medium.length) warnings.push(`متوسط: درخواست ${fa(nMed)}، موجود ${fa(pool.medium.length)}`);
+  if(nHard > pool.hard.length) warnings.push(`دشوار: درخواست ${fa(nHard)}، موجود ${fa(pool.hard.length)}`);
+  if(nAny > pool.any.length) warnings.push(`بدون سطح: درخواست ${fa(nAny)}، موجود ${fa(pool.any.length)}`);
+
+  if(warnings.length){
+    if(!confirm('تعداد کافی سؤال در بانک نیست:\n' + warnings.join('\n') + '\n\nبا تعداد موجود ادامه داده شود؟')) return;
+  }
+
+  const picked = [
+    ...pickRandom(pool.easy, nEasy),
+    ...pickRandom(pool.medium, nMed),
+    ...pickRandom(pool.hard, nHard),
+    ...pickRandom(pool.any, nAny)
+  ];
+  if(!picked.length){ alert('هیچ سؤالی انتخاب نشد.'); return; }
+
+  const questions = picked.map(q => {
+    const c = deepClone(q);
+    delete c.bankId; delete c.added; delete c.keywords; delete c.notes;
+    return c;
+  });
+
+  const exam = {
+    id: uid('ex'),
+    title,
+    subject: document.getElementById('smartSubject').value.trim(),
+    className: document.getElementById('smartClass').value.trim(),
+    minutes: Math.max(0, Number(document.getElementById('smartMinutes').value) || 0),
+    desc: 'ساخته‌شده با آزمون هوشمند',
+    questions,
+    shuffleQuestions: true,
+    shuffleOptions: true,
+    created: new Date().toISOString(),
+    smart: true
+  };
+  db.exams.push(exam);
+  persist();
+
+  const el = document.getElementById('smartResult');
+  el.classList.remove('hidden');
+  el.className = 'notice success';
+  el.innerHTML = `آزمون «${esc(title)}» با <b>${fa(questions.length)}</b> سؤال ساخته و ذخیره شد.` +
+    (warnings.length ? `<br><span class="pending">هشدار: ${warnings.join('؛ ')}</span>` : '');
+  alert('آزمون هوشمند ذخیره شد.');
+  showTab('dashboard');
+}
+
+/* ---------- Versions A/B/C (v0.5) ---------- */
+function fillVersionSelect(){
+  const s = document.getElementById('versionExamSelect');
+  if(!s) return;
+  s.innerHTML = db.exams.length
+    ? db.exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')
+    : '<option value="">آزمونی نیست</option>';
+}
+
+function generateVersions(){
+  const id = document.getElementById('versionExamSelect').value;
+  const base = db.exams.find(x => x.id === id);
+  if(!base){ alert('آزمونی انتخاب نشده است.'); return; }
+  const count = Number(document.getElementById('versionCount').value) || 3;
+  const doQ = document.getElementById('versionShuffleQ').checked;
+  const doO = document.getElementById('versionShuffleO').checked;
+  const labels = ['A','B','C','D'];
+  const created = [];
+
+  for(let v = 0; v < count; v++){
+    let qs = deepClone(base.questions || []);
+    if(doQ) shuffle(qs);
+    if(doO){
+      qs = qs.map(q => {
+        if((q.type === 'mcq' || !q.type) && Array.isArray(q.opts)){
+          const pairs = q.opts.map((o,i) => ({o,i}));
+          shuffle(pairs);
+          const correct = pairs.findIndex(p => p.i === q.correct);
+          return {...q, opts: pairs.map(p => p.o), correct};
+        }
+        return q;
+      });
+    }
+    const exam = {
+      id: uid('ex'),
+      title: (base.title || 'آزمون') + ' — نسخه ' + labels[v],
+      subject: base.subject,
+      className: base.className,
+      minutes: base.minutes,
+      desc: (base.desc || '') + ` [نسخه ${labels[v]} از ${base.title}]`,
+      questions: qs,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      created: new Date().toISOString(),
+      versionOf: base.id,
+      versionLabel: labels[v]
+    };
+    db.exams.push(exam);
+    created.push(exam);
+  }
+  persist();
+  const el = document.getElementById('versionResult');
+  el.innerHTML = '<div class="notice success">' + fa(created.length) + ' نسخه ساخته شد:</div>' +
+    created.map(e => `<div class="item"><b>${esc(e.title)}</b> — ${fa(e.questions.length)} سؤال
+      <button class="secondary" onclick="preparePrint('${e.id}')">برگه</button>
+      <button class="secondary" onclick="exportExam('${e.id}')">JSON</button>
+    </div>`).join('');
+  alert(fa(created.length) + ' نسخه با موفقیت ساخته شد.');
+  showTab('dashboard');
+}
+
+/* ---------- Print Engine ---------- */
+function fillPrintSelect(){
+  const s = document.getElementById('printExamSelect');
+  s.innerHTML = db.exams.length
+    ? db.exams.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')
+    : '<option value="">آزمونی نیست</option>';
+  if(db.exams.length) loadPrintExam();
+}
+
+function preparePrint(id){
+  showTab('print');
+  document.getElementById('printExamSelect').value = id;
+  loadPrintExam();
+}
+
+function loadPrintExam(){
+  const id = document.getElementById('printExamSelect').value;
+  const e = db.exams.find(x => x.id === id);
+  if(!e) return;
+  document.getElementById('hdrSubject').value = e.subject || e.title || '';
+  document.getElementById('hdrGrade').value = e.className || '';
+  document.getElementById('hdrClass').value = e.className || '';
+  document.getElementById('hdrMinutes').value = e.minutes || '';
+  const total = (e.questions || []).reduce((s,q) => s + (Number(q.score)||0), 0);
+  document.getElementById('hdrTotal').value = total;
+
+  // load saved defaults
+  const st = db.settings || {};
+  if(st.school) document.getElementById('hdrSchool').value = st.school;
+  if(st.teacher) document.getElementById('hdrTeacher').value = st.teacher;
+  if(st.printTemplate) document.getElementById('printTemplate').value = st.printTemplate;
+  if(st.printPageSize) document.getElementById('printPageSize').value = st.printPageSize;
+  if(st.printMargin) document.getElementById('printMargin').value = st.printMargin;
+  if(st.printFontFamily) document.getElementById('printFontFamily').value = st.printFontFamily;
+  if(st.printFontHeader) document.getElementById('printFontHeader').value = st.printFontHeader;
+  if(st.printFontQuestion) document.getElementById('printFontQuestion').value = st.printFontQuestion;
+  if(st.printFontOption) document.getElementById('printFontOption').value = st.printFontOption;
+  if(st.printAnswerStyle) document.getElementById('printAnswerStyle').value = st.printAnswerStyle;
+  if(st.printBlankStyle) document.getElementById('printBlankStyle').value = st.printBlankStyle;
+  if(st.printEssayLines) document.getElementById('printEssayLines').value = st.printEssayLines;
+}
+
+function savePrintDefaults(){
+  db.settings = db.settings || {};
+  db.settings.school = document.getElementById('hdrSchool').value.trim();
+  db.settings.teacher = document.getElementById('hdrTeacher').value.trim();
+  db.settings.printTemplate = document.getElementById('printTemplate').value;
+  db.settings.printPageSize = document.getElementById('printPageSize').value;
+  db.settings.printMargin = document.getElementById('printMargin').value;
+  db.settings.printFontFamily = document.getElementById('printFontFamily').value;
+  db.settings.printFontHeader = document.getElementById('printFontHeader').value;
+  db.settings.printFontQuestion = document.getElementById('printFontQuestion').value;
+  db.settings.printFontOption = document.getElementById('printFontOption').value;
+  db.settings.printAnswerStyle = document.getElementById('printAnswerStyle').value;
+  db.settings.printBlankStyle = document.getElementById('printBlankStyle').value;
+  db.settings.printEssayLines = document.getElementById('printEssayLines').value;
+  persist();
+  alert('پیش‌فرض‌های سربرگ و چاپ ذخیره شد.');
+}
+
+function previewSheet(){
+  const id = document.getElementById('printExamSelect').value;
+  const e = db.exams.find(x => x.id === id);
+  if(!e){ alert('آزمونی انتخاب نشده است.'); return; }
+
+  const school = document.getElementById('hdrSchool').value.trim();
+  const teacher = document.getElementById('hdrTeacher').value.trim();
+  const subject = document.getElementById('hdrSubject').value.trim() || e.subject || e.title || '';
+  const grade = document.getElementById('hdrGrade').value.trim() || e.className || '';
+  const cls = document.getElementById('hdrClass').value.trim() || e.className || '';
+  const date = document.getElementById('hdrDate').value.trim();
+  const minutes = document.getElementById('hdrMinutes').value;
+  const total = document.getElementById('hdrTotal').value;
+  const stuName = document.getElementById('hdrStudentName').value.trim();
+  const stuFamily = document.getElementById('hdrStudentFamily').value.trim();
+  const template = document.getElementById('printTemplate').value;
+  const pageSize = document.getElementById('printPageSize').value || 'A4';
+  const essayLines = Number(document.getElementById('printEssayLines').value) || 4;
+  const marginMm = Number(document.getElementById('printMargin').value) || 10;
+  const showScore = document.getElementById('printShowScore').checked;
+  const showNumber = document.getElementById('printShowNumber').checked;
+  const showFooter = document.getElementById('printShowFooter').checked;
+  const optionInline = document.getElementById('printOptionInline').checked;
+
+  // Font settings
+  const fontFamily = document.getElementById('printFontFamily').value || "Tahoma, Arial, sans-serif";
+  const fontHeader = Number(document.getElementById('printFontHeader').value) || 12;
+  const fontQuestion = Number(document.getElementById('printFontQuestion').value) || 11;
+  const fontOption = Number(document.getElementById('printFontOption').value) || 11;
+
+  // Answer line styles
+  const answerStyle = document.getElementById('printAnswerStyle').value || 'dashed';
+  const blankStyle = document.getElementById('printBlankStyle').value || 'dotted';
+
+  const answerBorderMap = {
+    solid: '1px solid #555',
+    dashed: '1px dashed #555',
+    dotted: '1px dotted #555',
+    empty: 'none'
+  };
+  const blankBorderMap = {
+    solid: '1px solid #333',
+    dashed: '1px dashed #333',
+    dotted: '1px dotted #333',
+    underline: '1px solid #333'
+  };
+  const ansBorder = answerBorderMap[answerStyle] || answerBorderMap.dashed;
+  const blankBorder = blankBorderMap[blankStyle] || blankBorderMap.dotted;
+  const ansHeight = answerStyle === 'empty' ? '22px' : '20px';
+  const ansMargin = answerStyle === 'empty' ? '6px 0' : '3px 0';
+
+  const qs = e.questions || [];
+  const optionLetters = ['الف', 'ب', 'پ', 'ج', 'د', 'ه'];
+
+  // Build table rows
+  let rowsHtml = '';
+  qs.forEach((q, i) => {
+    let body = '';
+    const qText = esc(q.text || '');
+
+    if(q.type === 'mcq' || !q.type){
+      const opts = q.opts || [];
+      if(optionInline){
+        body = `<div class="qtext">${qText}</div><div class="opts-inline">` +
+          opts.map((o, oi) => `<span class="opt-i">${optionLetters[oi] || (oi+1)}) ${esc(o)}</span>`).join(' ') +
+          `</div>`;
+      } else {
+        body = `<div class="qtext">${qText}</div><div class="opts-block">` +
+          opts.map((o, oi) => `<div class="opt-b">${optionLetters[oi] || (oi+1)}) ${esc(o)}</div>`).join('') +
+          `</div>`;
+      }
+    }
+    else if(q.type === 'tf'){
+      body = `<div class="qtext">${qText}</div><div class="opts-inline"><span class="opt-i">الف) صحیح</span> <span class="opt-i">ب) غلط</span></div>`;
+    }
+    else if(q.type === 'essay'){
+      const lines = q.lines || essayLines;
+      body = `<div class="qtext">${qText}</div><div class="answer-space">` +
+        Array(lines).fill('<div class="ans-line"></div>').join('') + `</div>`;
+    }
+    else if(q.type === 'short'){
+      body = `<div class="qtext">${qText}</div><div class="answer-space"><div class="ans-line short"></div></div>`;
+    }
+    else if(q.type === 'blank'){
+      const filled = qText.replace(/_{3,}/g, '<span class="blank-span">........................</span>');
+      body = `<div class="qtext">${filled}</div>`;
+    }
+    else if(q.type === 'match'){
+      body = `<div class="qtext">${qText}</div><div class="match-box"><div class="mcol"><b>الف</b>` +
+        (q.left||[]).map((x,xi) => `<div>${fa(xi+1)}. ${esc(x)} ........</div>`).join('') +
+        `</div><div class="mcol"><b>ب</b>` +
+        (q.right||[]).map((x,xi) => `<div>${fa(xi+1)}. ${esc(x)}</div>`).join('') +
+        `</div></div>`;
+    }
+    else {
+      body = `<div class="qtext">${qText}</div>`;
+    }
+
+    const numCell = showNumber ? `<td class="col-num">${fa(i+1)}</td>` : '';
+    const scoreCell = showScore ? `<td class="col-score">${fa(q.score)}</td>` : '';
+    rowsHtml += `<tr class="q-row">${numCell}<td class="col-q">${body}</td>${scoreCell}</tr>`;
+  });
+
+  // Header name fields
+  const nameVal = stuName || '........................';
+  const familyVal = stuFamily || '........................';
+
+  // Column widths
+  const colNumW = showNumber ? '42px' : '0';
+  const colScoreW = showScore ? '48px' : '0';
+
+  // Page size CSS
+  const pageSizeMap = {
+    'A4': 'A4',
+    'A5': 'A5',
+    'Letter': 'letter',
+    'Legal': 'legal'
+  };
+  const cssPage = pageSizeMap[pageSize] || 'A4';
+
+  // Template-specific tweaks
+  const isSchool = template === 'school' || template === 'formal';
+  const headerBg = isSchool ? '#f0f4f8' : 'transparent';
+  const tableBorder = isSchool ? '1px solid #333' : '1px solid #999';
+
+  const html = `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>برگه امتحان — ${esc(subject || e.title)}</title>
+<style>
+  @page {
+    size: ${cssPage};
+    margin: ${marginMm}mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: ${fontFamily};
+    font-size: ${fontQuestion}px;
+    line-height: 1.65;
+    color: #111;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 100%;
+  }
+  /* ===== Header table (like sample) ===== */
+  .hdr-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    border: ${tableBorder};
+  }
+  .hdr-table td {
+    border: ${tableBorder};
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  .hdr-school {
+    text-align: center;
+    font-weight: bold;
+    font-size: ${fontHeader + 2}px;
+    background: ${headerBg};
+  }
+  .hdr-meta {
+    font-size: ${fontHeader}px;
+  }
+  .hdr-meta b { font-weight: bold; }
+  .name-row td { padding: 8px; font-size: ${fontHeader}px; }
+  .name-line {
+    border-bottom: 1px dotted #666;
+    display: inline-block;
+    min-width: 120px;
+    margin-right: 4px;
+  }
+  /* ===== Questions table ===== */
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: ${tableBorder};
+    margin-top: -1px;
+  }
+  .q-table th {
+    border: ${tableBorder};
+    background: ${headerBg};
+    padding: 5px 4px;
+    font-size: ${fontHeader}px;
+    font-weight: bold;
+    text-align: center;
+  }
+  .q-table td {
+    border: ${tableBorder};
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  .col-num {
+    width: ${colNumW};
+    text-align: center;
+    font-weight: bold;
+    font-size: ${fontQuestion}px;
+    vertical-align: middle !important;
+  }
+  .col-score {
+    width: ${colScoreW};
+    text-align: center;
+    font-size: ${fontQuestion}px;
+    vertical-align: middle !important;
+    font-weight: bold;
+  }
+  .col-q { text-align: right; font-size: ${fontQuestion}px; }
+  .qtext { margin-bottom: 4px; font-size: ${fontQuestion}px; }
+  .opts-inline {
+    margin-top: 3px;
+    line-height: 1.8;
+    font-size: ${fontOption}px;
+  }
+  .opt-i {
+    margin-left: 14px;
+    white-space: nowrap;
+    font-size: ${fontOption}px;
+  }
+  .opts-block .opt-b {
+    margin: 2px 0 2px 10px;
+    font-size: ${fontOption}px;
+  }
+  .answer-space { margin-top: 6px; }
+  .ans-line {
+    border-bottom: ${ansBorder};
+    height: ${ansHeight};
+    margin: ${ansMargin};
+  }
+  .ans-line.short { width: 55%; }
+  .blank-span {
+    border-bottom: ${blankBorder};
+    padding: 0 8px;
+    display: inline-block;
+    min-width: 90px;
+  }
+  .match-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: ${fontOption}px;
+  }
+  .mcol div { margin: 2px 0; }
+  .q-row { page-break-inside: avoid; break-inside: avoid; }
+  .footer-area {
+    margin-top: 16px;
+    text-align: center;
+    font-size: ${fontHeader}px;
+  }
+  .footer-area .wish {
+    margin-bottom: 4px;
+  }
+  .footer-area .teacher {
+    font-weight: bold;
+  }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- سربرگ شبیه نمونه مدرسه (همیشه ۳ ستون) -->
+  <table class="hdr-table">
+    <tr>
+      <td class="hdr-school" colspan="3">
+        ${esc(school || 'دبیرستان')}
+      </td>
+    </tr>
+    <tr>
+      <td class="hdr-meta" style="width:34%">
+        <b>امتحان:</b> ${esc(subject)}
+      </td>
+      <td class="hdr-meta" style="width:33%;text-align:center">
+        <b>پایه:</b> ${esc(grade || cls || '—')}
+      </td>
+      <td class="hdr-meta" style="width:33%;text-align:left">
+        <b>تاریخ امتحان:</b> ${esc(date || '—')}
+      </td>
+    </tr>
+    <tr class="name-row">
+      <td colspan="1">
+        <b>نام:</b> <span class="name-line">${esc(nameVal)}</span>
+      </td>
+      <td colspan="2">
+        <b>نام خانوادگی:</b> <span class="name-line">${esc(familyVal)}</span>
+      </td>
+    </tr>
+  </table>
+
+  <!-- جدول سؤالات -->
+  <table class="q-table">
+    <thead>
+      <tr>
+        ${showNumber ? '<th class="col-num">ردیف</th>' : ''}
+        <th>سؤال</th>
+        ${showScore ? '<th class="col-score">بارم</th>' : ''}
+      </tr>
+    </thead>
+    <tbody>
+      ${rowsHtml}
+    </tbody>
+  </table>
+
+  ${showFooter ? `
+  <div class="footer-area">
+    <div class="wish">موفق و سربلند باشید</div>
+    <div class="teacher">${esc(teacher || '')}</div>
+  </div>` : ''}
+
+</div>
+
+<div class="no-print" style="text-align:center;margin:24px;font-family:Tahoma,sans-serif">
+  <button onclick="window.print()" style="padding:12px 28px;font-size:15px;cursor:pointer;background:#173b63;color:#fff;border:0;border-radius:8px;font-weight:bold">
+    چاپ / ذخیره PDF
+  </button>
+  <p style="color:#555;font-size:13px;margin-top:10px;line-height:1.6">
+    اندازه صفحه انتخاب‌شده: <b>${pageSize}</b><br>
+    در پنجره چاپ مرورگر، اندازه کاغذ را روی <b>${pageSize}</b> بگذارید و «Save as PDF» را انتخاب کنید.<br>
+    حاشیه فعلی: ${fa(marginMm)} میلی‌متر
+  </p>
+</div>
+</body>
+</html>`;
+
+  const w = window.open('', '_blank');
+  if(w){
+    w.document.write(html);
+    w.document.close();
+  } else {
+    alert('پنجره پیش‌نمایش باز نشد. اجازه پاپ‌آپ مرورگر را فعال کنید.');
+  }
+}
+
+/* ---------- Export / Import ---------- */
+function download(name, obj){
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  URL.revokeObjectURL(url);
+}
+function exportExam(id){
+  const e = db.exams.find(x => x.id === id);
+  if(e) download('examyar-exam-' + (e.title || id).slice(0,30) + '.json', e);
+}
+function exportResults(){ download('examyar-results.json', db.results); }
+function exportAll(){ download('examyar-backup-v04.json', db); }
+
+function restoreBackup(){
+  const f = document.getElementById('backupFile');
+  f.value = '';
+  f.onchange = () => {
+    const file = f.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const d = JSON.parse(reader.result);
+        if(!Array.isArray(d.exams) || !Array.isArray(d.results)) throw new Error('invalid');
+        if(!Array.isArray(d.bank)) d.bank = [];
+        if(!confirm('اطلاعات فعلی با اطلاعات پشتیبان جایگزین شود؟ این عمل قابل بازگشت نیست.')) return;
+        // migrate on restore too
+        d.exams.forEach(e => {
+          (e.questions||[]).forEach(q => { if(!q.type) q.type = 'mcq'; });
+        });
+        d.bank.forEach(q => { if(!q.type) q.type = 'mcq'; });
+        d.version = APP_VERSION;
+        db = d;
+        persist();
+        renderBank();
+        alert('پشتیبان با موفقیت بازیابی شد.');
+        showTab('dashboard');
+      } catch(err) {
+        alert('فایل پشتیبان معتبر نیست.');
+      }
+    };
+    reader.readAsText(file);
+  };
+  f.click();
+}
+
+function resetAllData(){
+  if(!confirm('همه آزمون‌ها، نتایج و بانک سؤال پاک شوند؟ این عمل غیرقابل بازگشت است مگر پشتیبان داشته باشید.')) return;
+  if(!confirm('آیا مطمئن هستید؟')) return;
+  db = { exams:[], results:[], bank:[], settings: db.settings || {}, version: APP_VERSION };
+  persist();
+  draft = [];
+  renderDraft();
+  alert('همه اطلاعات پاک شد.');
+  showTab('dashboard');
+}
+
+/* ---------- Init ---------- */
+db = load();
+initOptions();
+renderDraft();
+refresh();
+renderResults();
+renderBank();
+</script>
+</body>
+</html>
